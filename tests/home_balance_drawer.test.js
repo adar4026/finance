@@ -60,7 +60,7 @@ const drawerBlock = block(/<div class="overlay drawer-ov" id="drawerOverlay">/, 
   assertTrue(listHeadIdx > -1 && recentIdx > listHeadIdx, '«Записи» идёт раньше #recentList');
   // TASK_067: #finCard — NetIncomeCard; общий баланс (.hb-head/.hb-val/.fc-chg) остаётся в шторке
   // (TASK_049) — проверено в §1; за карточкой сразу «Записи» и #recentList.
-  assertTrue(/<section class="nic-card" id="finCard"[^>]*>[\s\S]*?<\/section>\s*<div class="home-list-head"><span>Записи<\/span><\/div>\s*<div id="recentList"><\/div>/.test(homeBlock),
+  assertTrue(/<section class="nic-card" id="finCard"[^>]*>[\s\S]*?<\/section>\s*(?:<!--[\s\S]*?-->\s*)?<div class="home-list-head rec-head"><span>Записи<\/span><button class="rec-add" id="addBtn" type="button" aria-label="Добавить операцию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"\/><\/svg><\/button><\/div>\s*<div id="recentList"><\/div>/.test(homeBlock),
     '#finCard (NetIncomeCard), сразу за ним «Записи» и #recentList — без прочих промежуточных блоков');
 }
 

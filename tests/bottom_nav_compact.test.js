@@ -380,15 +380,16 @@ const navRule = (css.match(/\.nav\{position:fixed;[\s\S]*?touch-action:pan-y\}/)
     'navDrag берёт фактическую высоту подложки (вертикальный padding зависит от прогресса)');
 }
 
-// ---------- §4. Кнопка «＋» (TASK_063 → TASK_067: плавающая .fab-add Главной) ----------
+// ---------- §4. Кнопка «＋» (TASK_063 → TASK_067 → TASK_067A: .rec-add у заголовка «Записи») ----------
 // Оформление кнопки проверяет tests/home_modern_minimalism.test.js; здесь — что «＋» одна,
 // вне навигации, с прежним обработчиком.
 {
   assertEqual((html.match(/id="addBtn"/g) || []).length, 1, 'кнопка «＋» одна (id="addBtn")');
   assertTrue(!/nav-add|list-add/.test(html), 'старых кнопок .nav-add (у капсулы) и .list-add (у заголовка) нет');
-  const navHtml = html.slice(html.indexOf('<div class="nav" role="navigation"'), html.indexOf('<!-- TASK_067: AddTransactionButton'));
+  const navHtml = html.slice(html.indexOf('<div class="nav" role="navigation"'), html.indexOf('<!-- Add / edit page'));
   assertTrue(navHtml.length > 0 && !/addBtn/.test(navHtml), '«＋» не внутри навигации');
-  assertTrue(/<button class="fab-add" id="addBtn" type="button" aria-label="Добавить операцию">/.test(html), '«＋» — .fab-add с доступным именем');
+  assertTrue(/<button class="rec-add" id="addBtn" type="button" aria-label="Добавить операцию">/.test(html), '«＋» — .rec-add с доступным именем');
+  assertTrue(!/fab-add/.test(html), 'плавающей .fab-add (TASK_067) больше нет');
   // обработчик — прежний openSheet(null), один, без повторного вызова при уже открытой форме
   const handlers = script.match(/\$\('#addBtn'\)\.(onclick|addEventListener)/g) || [];
   assertEqual(handlers.length, 1, 'один обработчик #addBtn');

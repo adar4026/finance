@@ -271,39 +271,50 @@ function rangeFor(period, anchor, cf, ct) { return P.range(period, anchor, cf, c
 // ---- 19 (TASK_067). distribution() — «потрачено / осталось» от доходов периода ----
 {
   const d = FC.distribution({ income: 2000, expense: 1240 });
-  assertTrue(d.hasIncome, '19. есть доходы — hasIncome=true');
+  assertTrue(d.hasData && d.hasIncome && !d.isOver, '19. обычный период — есть данные, есть доходы, без перерасхода');
   assertClose(d.spentPct, 62, '19. потрачено 62% ширины полосы');
   assertClose(d.leftPct, 38, '19. осталось 38% ширины полосы');
+  assertEqual(d.overPct, 0, '19. сегмента превышения нет');
   assertEqual(d.spentLabelPct, 62, '19. подпись потрачено 62%');
   assertEqual(d.leftLabelPct, 38, '19. подпись осталось 38%');
+  assertClose(d.sharePct, 62, '19. точная доля расходов 62%');
   assertClose(d.left, 760, '19. остаток 760');
   assertEqual(d.over, 0, '19. перерасхода нет');
 }
-// ---- 20. Нулевые доходы — никаких процентов (нет деления на ноль / ∞%) ----
+// ---- 20. Нулевые доходы / нет операций — никаких процентов (нет деления на ноль / ∞%) ----
 {
   const d = FC.distribution({ income: 0, expense: 250 });
-  assertEqual(d, { hasIncome: false, spentPct: 0, leftPct: 0, spentLabelPct: null, leftLabelPct: null,
-    spent: 250, left: 0, over: 250 }, '20. доходов нет — проценты null, полоса пустая');
+  assertEqual(d, { hasData: true, hasIncome: false, isOver: true, sharePct: null,
+    spentPct: 0, leftPct: 0, overPct: 100, spentLabelPct: null, leftLabelPct: null,
+    spent: 250, left: 0, over: 250 }, '20. доходов нет, расходы есть — вся полоса «превышение», процентов нет');
   const e = FC.distribution({ income: 0, expense: 0 });
-  assertEqual(e.hasIncome, false, '20. пустой период — hasIncome=false');
-  assertEqual(e.spentLabelPct, null, '20. пустой период — процента нет');
+  assertEqual([e.hasData, e.hasIncome, e.isOver, e.sharePct, e.spentPct + e.leftPct + e.overPct],
+    [false, false, false, null, 0], '20. нет операций — hasData=false, пустая полоса, процента нет');
   const n = FC.distribution(null);
-  assertEqual(n.hasIncome, false, '20. отсутствующие totals не ломают расчёт');
+  assertEqual([n.hasData, n.hasIncome], [false, false], '20. отсутствующие totals не ломают расчёт');
 }
-// ---- 21. Перерасход — полоса целиком красная, подпись честная (> 100%) ----
+// ---- 21 (TASK_067A). Перерасход: 100% = доходы, превышение — отдельный сегмент ----
 {
-  const d = FC.distribution({ income: 800, expense: 1000 });
-  assertEqual(d.spentPct, 100, '21. ширина красного сегмента не больше 100%');
-  assertEqual(d.leftPct, 0, '21. зелёного сегмента нет');
-  assertEqual(d.spentLabelPct, 125, '21. подпись 125%');
-  assertEqual(d.leftLabelPct, 0, '21. осталось 0%, не отрицательное');
-  assertEqual(d.left, 0, '21. остаток 0');
-  assertClose(d.over, 200, '21. перерасход 200');
+  // пример из постановки: доходы 866,68 €, расходы 1 348,55 € → 155,6%, перерасход 481,87 €
+  const d = FC.distribution({ income: 866.68, expense: 1348.55 });
+  assertTrue(d.hasData && d.hasIncome && d.isOver, '21. перерасход — isOver=true');
+  assertClose(d.sharePct, 155.6, '21. расходы от доходов ≈ 155,6%', 0.05);
+  assertClose(d.over, 481.87, '21. перерасход 481,87', 0.005);
+  assertClose(d.spentPct, 64.27, '21. сегмент «доходы» = 866,68 / 1 348,55 ≈ 64,3% полосы', 0.01);
+  assertClose(d.overPct, 35.73, '21. сегмент превышения ≈ 35,7% полосы', 0.01);
+  assertClose(d.spentPct + d.overPct + d.leftPct, 100, '21. сегменты без зазора');
+  assertEqual([d.leftPct, d.leftLabelPct, d.left], [0, 0, 0], '21. остатка нет, не отрицательный');
+  assertEqual(d.spentLabelPct, 156, '21. целый процент 156 (для совместимости)');
+  const r = FC.distribution({ income: 800, expense: 1000 });
+  assertClose(r.sharePct, 125, '21. 1000 из 800 — 125%');
+  assertClose(r.over, 200, '21. перерасход 200');
 }
-// ---- 22. Только доходы и округление — подписи в сумме 100 ----
+// ---- 22. Только доходы, расходы = доходам, округление — подписи в сумме 100 ----
 {
   const d = FC.distribution({ income: 500, expense: 0 });
-  assertEqual([d.spentPct, d.leftPct, d.spentLabelPct, d.leftLabelPct], [0, 100, 0, 100], '22. только доходы — 0% / 100%');
+  assertEqual([d.spentPct, d.leftPct, d.overPct, d.spentLabelPct, d.leftLabelPct], [0, 100, 0, 0, 100], '22. только доходы — 0% / 100%');
+  const eq = FC.distribution({ income: 500, expense: 500 });
+  assertEqual([eq.isOver, eq.spentPct, eq.leftPct, eq.over, eq.left], [false, 100, 0, 0, 0], '22. расходы = доходам — не перерасход, остаток 0');
   const r = FC.distribution({ income: 3, expense: 2 }); // 66,67%
   assertEqual(r.spentLabelPct + r.leftLabelPct, 100, '22. округлённые подписи в сумме 100 (67 + 33)');
   assertClose(r.spentPct + r.leftPct, 100, '22. сегменты без зазора');

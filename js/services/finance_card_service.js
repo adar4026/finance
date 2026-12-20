@@ -68,34 +68,39 @@ AF.Services.FinanceCard = {
     };
   },
 
-  // TASK_067: распределение доходов периода для NetIncomeCard — «потрачено / осталось».
+  // TASK_067 / TASK_067A: распределение доходов периода для NetIncomeCard.
   // Производная от уже посчитанного totals(), вторая агрегация не создаётся; сами доходы,
   // расходы и поток не пересчитываются.
-  //  - hasIncome=false при доходах ≤ 0: процентов нет вовсе (деление на ноль / «∞%» исключены),
-  //    UI показывает только сумму расходов.
-  //  - spentPct/leftPct — ширины сегментов полосы (0..100, в сумме ровно 100 при hasIncome);
-  //    при перерасходе полоса целиком красная.
-  //  - spentLabelPct — целый процент потраченного от доходов, может быть > 100 (перерасход
-  //    показывается честно: «125%»); leftLabelPct = 100 − spentLabelPct, не ниже 0 — без
-  //    независимого округления (нет 99% + 2%).
+  //  - hasIncome=false при доходах ≤ 0: процентов нет вовсе (деление на ноль / «∞%» исключены).
+  //    Есть расходы — полоса целиком «превышение» (overPct=100), нет и их — hasData=false.
+  //  - sharePct — точная доля расходов от доходов в % (может быть > 100: 155,6%).
+  //  - Ширины сегментов полосы (0..100, в сумме ровно 100 при hasData):
+  //      обычный период — spentPct (потрачено) + leftPct (осталось);
+  //      перерасход (TASK_067A) — шкала = расходы: spentPct = доходы/расходы (те 100% доходов,
+  //      что потрачены целиком) + overPct (превышение, отдельный оттенок красного).
+  //  - spentLabelPct — целый процент для обычного случая, leftLabelPct = 100 − spentLabelPct
+  //    (без независимого округления: нет 99% + 2%).
   //  - left — остаток (≥ 0), over — перерасход (≥ 0); ровно одно из них может быть > 0.
   distribution(totals) {
     const income = totals && totals.income > 0 ? totals.income : 0;
     const expense = totals && totals.expense > 0 ? totals.expense : 0;
     if (income <= 0) {
-      return { hasIncome: false, spentPct: 0, leftPct: 0, spentLabelPct: null, leftLabelPct: null,
+      return { hasData: expense > 0, hasIncome: false, isOver: expense > 0, sharePct: null,
+        spentPct: 0, leftPct: 0, overPct: expense > 0 ? 100 : 0, spentLabelPct: null, leftLabelPct: null,
         spent: expense, left: 0, over: expense };
     }
     const share = (expense / income) * 100;
-    const spentPct = Math.min(100, share);
+    if (expense > income) {
+      const spentPct = (income / expense) * 100;
+      return { hasData: true, hasIncome: true, isOver: true, sharePct: share,
+        spentPct, leftPct: 0, overPct: 100 - spentPct,
+        spentLabelPct: Math.round(share), leftLabelPct: 0,
+        spent: expense, left: 0, over: expense - income };
+    }
     const spentLabelPct = Math.round(share);
-    return {
-      hasIncome: true,
-      spentPct, leftPct: 100 - spentPct,
+    return { hasData: true, hasIncome: true, isOver: false, sharePct: share,
+      spentPct: share, leftPct: 100 - share, overPct: 0,
       spentLabelPct, leftLabelPct: Math.max(0, 100 - spentLabelPct),
-      spent: expense,
-      left: Math.max(0, income - expense),
-      over: Math.max(0, expense - income),
-    };
+      spent: expense, left: income - expense, over: 0 };
   },
 };
