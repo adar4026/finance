@@ -28,48 +28,48 @@
 <!-- TASK_061: ?v= у локальных скриптов = номер кэша в sw.js (finance-vNNN). HTML всегда
      получает «свой» JS: HTTP-кэш GitHub Pages (max-age=600) не смешает новый HTML со старым JS.
      Поднимается вместе с cache version при каждом релизе (tests/pwa_cache.test.js). -->
-<script src="js/core/result.js?v=204"></script>
-<script src="js/core/ids.js?v=204"></script>
-<script src="js/core/app_info.js?v=204"></script>
+<script src="js/core/result.js?v=205"></script>
+<script src="js/core/ids.js?v=205"></script>
+<script src="js/core/app_info.js?v=205"></script>
 <!-- TASK_015: подключается ДО store.js — migrate() при первом load() должен
      видеть сервис. Если файл почему-то не приехал (CDN-рассинхронизация),
      приложение стартует без нормализации метаданных, но не падает. -->
-<script src="js/services/tx_meta_service.js?v=204"></script>
+<script src="js/services/tx_meta_service.js?v=205"></script>
 <!-- TASK_023: тоже ДО store.js — migrate() нормализует settings.security при
      первом load(). Если файл не приехал, приложение стартует с прежним
      поведением блокировки (код на входе) и не падает. -->
-<script src="js/services/security_service.js?v=204"></script>
+<script src="js/services/security_service.js?v=205"></script>
 <!-- TASK_044: тоже ДО store.js — migrate() нормализует time операций при
      первом load(); тот же сервис задаёт порядок операций внутри дня. -->
-<script src="js/services/tx_time_service.js?v=204"></script>
-<script src="js/database/store.js?v=204"></script>
-<script src="js/services/currency_service.js?v=204"></script>
-<script src="js/services/account_service.js?v=204"></script>
-<script src="js/services/tx_form_service.js?v=204"></script>
-<script src="js/services/period_service.js?v=204"></script>
-<script src="js/services/place_breakdown_service.js?v=204"></script>
-<script src="js/services/finance_card_service.js?v=204"></script>
-<script src="js/services/analytics_service.js?v=204"></script>
-<script src="js/services/budget_service.js?v=204"></script>
-<script src="js/services/goal_service.js?v=204"></script>
-<script src="js/services/forecast_service.js?v=204"></script>
+<script src="js/services/tx_time_service.js?v=205"></script>
+<script src="js/database/store.js?v=205"></script>
+<script src="js/services/currency_service.js?v=205"></script>
+<script src="js/services/account_service.js?v=205"></script>
+<script src="js/services/tx_form_service.js?v=205"></script>
+<script src="js/services/period_service.js?v=205"></script>
+<script src="js/services/place_breakdown_service.js?v=205"></script>
+<script src="js/services/finance_card_service.js?v=205"></script>
+<script src="js/services/analytics_service.js?v=205"></script>
+<script src="js/services/budget_service.js?v=205"></script>
+<script src="js/services/goal_service.js?v=205"></script>
+<script src="js/services/forecast_service.js?v=205"></script>
 <!-- TASK_061: регулярные платежи — после forecast_service (использует его даты) -->
-<script src="js/services/recurring_service.js?v=204"></script>
-<script src="js/services/health_score_service.js?v=204"></script>
-<script src="js/services/xlsx_writer_service.js?v=204"></script>
-<script src="js/services/export_service.js?v=204"></script>
-<script src="js/services/backup_service.js?v=204"></script>
-<script src="js/services/csv_parser_service.js?v=204"></script>
-<script src="js/services/import_source_service.js?v=204"></script>
-<script src="js/services/import_mapping_service.js?v=204"></script>
-<script src="js/services/import_service.js?v=204"></script>
+<script src="js/services/recurring_service.js?v=205"></script>
+<script src="js/services/health_score_service.js?v=205"></script>
+<script src="js/services/xlsx_writer_service.js?v=205"></script>
+<script src="js/services/export_service.js?v=205"></script>
+<script src="js/services/backup_service.js?v=205"></script>
+<script src="js/services/csv_parser_service.js?v=205"></script>
+<script src="js/services/import_source_service.js?v=205"></script>
+<script src="js/services/import_mapping_service.js?v=205"></script>
+<script src="js/services/import_service.js?v=205"></script>
 <!-- TASK_016 -->
-<script src="js/services/category_taxonomy_service.js?v=204"></script>
-<script src="js/services/demo_data_service.js?v=204"></script>
-<script src="js/services/search_service.js?v=204"></script>
-<script src="js/services/haptics_service.js?v=204"></script>
-<script src="js/services/amount_input_service.js?v=204"></script>
-<script src="js/ui/hero_canvas.js?v=204"></script>
+<script src="js/services/category_taxonomy_service.js?v=205"></script>
+<script src="js/services/demo_data_service.js?v=205"></script>
+<script src="js/services/search_service.js?v=205"></script>
+<script src="js/services/haptics_service.js?v=205"></script>
+<script src="js/services/amount_input_service.js?v=205"></script>
+<script src="js/ui/hero_canvas.js?v=205"></script>
 <style>
   /* Alex Finance Design Tokens (Product Book Part 2/4) */
   :root, [data-theme="light"]{
@@ -174,14 +174,16 @@
     /* TASK_067: Modern Minimalism — палитра Главной (и нижней навигации). Отдельные токены
        --mm-*: на Главной они переопределяют --text/--muted/--income/... только внутри .app,
        пока активен #scrRecords; остальные экраны и шторки палитру не меняют. */
-    --mm-bg:#F7F9FC; --mm-card:#FFFFFF; --mm-text:#151B2B; --mm-muted:#8A94A6;
+    --mm-bg:#EAF1FB; --mm-card:#FFFFFF; --mm-text:#151B2B; --mm-muted:#8A94A6;
     --mm-blue:#3478F6; --mm-blue-soft:rgba(52,120,246,.10);
     --mm-income:#16B765; --mm-income-soft:rgba(22,183,101,.11);
     --mm-expense:#EB5050; --mm-expense-soft:rgba(235,80,80,.10);
     /* TASK_067B: цвета блока «Распределение доходов» (заданы постановкой) */
     --mm-dist-inc:#19B86B; --mm-dist-exp:#EF5054; --mm-dist-over:#AD292D;
-    --mm-line:#E9EDF3; --mm-tile:#F7F9FC; --mm-bg-blur:rgba(247,249,252,.86);
-    --mm-shadow:0 1px 2px rgba(21,27,43,.04),0 8px 24px rgba(21,27,43,.05);
+    --mm-line:#E9EDF3; --mm-tile:#F7F9FC; --mm-bg-blur:rgba(234,241,251,.86);
+    /* TASK_068: белые карточки отделяются от фона тонкой границей и очень мягкой тенью */
+    --mm-card-border:#E8ECF3;
+    --mm-shadow:0 4px 18px rgba(25,40,70,.045);
     --mm-fab-shadow:0 6px 18px rgba(52,120,246,.32);
     --mm-radius:22px;
     /* ===== Страница операции (TASK_014) — локальные семантические токены экрана.
@@ -278,6 +280,7 @@
     /* TASK_067B: на тёмной карточке те же оттенки чуть светлее — для контраста текста сумм */
     --mm-dist-inc:#2CC97B; --mm-dist-exp:#FF6468; --mm-dist-over:#D9474C;
     --mm-line:#2a2f3a; --mm-tile:#151820; --mm-bg-blur:rgba(15,17,21,.86);
+    --mm-card-border:#262B36; /* TASK_068: чуть светлее карточки #1c2029 */
     --mm-shadow:0 1px 2px rgba(0,0,0,.30),0 8px 24px rgba(0,0,0,.22);
     --mm-fab-shadow:0 6px 18px rgba(0,0,0,.45);
     --mm-radius:22px;
@@ -2363,7 +2366,7 @@
 
   /* ===================================================================================
      TASK_067: Главная — Modern Minimalism.
-     Принцип: светлый фон #F7F9FC без голубой сцены, белые карточки с мягкой тенью, синий
+     Принцип: светло-голубой фон #EAF1FB (TASK_068; был #F7F9FC) без голубой сцены, белые карточки с мягкой тенью, синий
      #3478F6 — единственный акцент интерфейса, зелёный/красный — только для денег.
      Палитра включается переопределением токенов на .app, пока активен #scrRecords: всё
      внутри .app (шапка, период, карточка, список) берёт --mm-*; экраны Аналитики/Счетов/
@@ -2415,7 +2418,7 @@
   #scrRecords #fcMonthSwitch .m-arrow:disabled{color:var(--mm-muted)}
 
   /* --- NetIncomeCard --- */
-  .nic-card{background:var(--mm-card);border-radius:var(--mm-radius);box-shadow:var(--mm-shadow);padding:16px 18px 16px;
+  .nic-card{background:var(--mm-card);border:1px solid var(--mm-card-border);border-radius:var(--mm-radius);box-shadow:var(--mm-shadow);padding:16px 18px 16px;
     min-width:0;overflow:hidden}
   /* IncomeExpenseSummary — TASK_067C: первый блок карточки (без заголовка и крупного итога) */
   .nic-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -2480,7 +2483,7 @@
   .day-chip{font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
   .day-chip.inc{color:var(--income);background:var(--income-soft)}
   .day-chip.exp{color:var(--expense);background:var(--expense-soft)}
-  #scrRecords .home-daycard{border:none;border-radius:20px;box-shadow:var(--mm-shadow);background:var(--mm-card)}
+  #scrRecords .home-daycard{border:1px solid var(--mm-card-border);border-radius:20px;box-shadow:var(--mm-shadow);background:var(--mm-card)}
 
   /* --- TransactionItem (общая разметка homeTxRow(): Главная, «Записи», категория) --- */
   .home-tx{gap:12px;padding:0 16px}

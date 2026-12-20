@@ -34,7 +34,8 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
 
 // ============ §1 — палитра из постановки и её область действия ============
 {
-  const want = { '--mm-bg': '#F7F9FC', '--mm-card': '#FFFFFF', '--mm-text': '#151B2B', '--mm-muted': '#8A94A6',
+  const want = { '--mm-bg': '#EAF1FB', // TASK_068: светло-голубой фон (было #F7F9FC)
+    '--mm-card': '#FFFFFF', '--mm-text': '#151B2B', '--mm-muted': '#8A94A6',
     '--mm-blue': '#3478F6', '--mm-income': '#16B765', '--mm-expense': '#EB5050', '--mm-line': '#E9EDF3' };
   Object.entries(want).forEach(([t, v]) =>
     assertTrue(new RegExp(`${t}:${v}[;\\s]`).test(light), `светлая тема: ${t} = ${v}`));
@@ -43,6 +44,14 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
   const shadow = (light.match(/--mm-shadow:([^;]+);/) || [])[1] || '';
   const alphas = [...shadow.matchAll(/rgba\([^)]*,\s*(\.\d+|0?\.\d+)\)/g)].map(m => parseFloat(m[1]));
   assertTrue(alphas.length > 0 && alphas.every(a => a <= .08), 'тень карточек очень мягкая (alpha ≤ .08)');
+  // TASK_068: деликатное отделение карточек от фона
+  assertEqual(shadow.trim(), '0 4px 18px rgba(25,40,70,.045)', 'светлая тема: тень карточек 0 4px 18px rgba(25,40,70,0.045)');
+  assertTrue(/--mm-card-border:#E8ECF3;/.test(light) && /--mm-card-border:#[0-9A-Fa-f]{6};/.test(dark), 'граница карточек #E8ECF3 (и своя в тёмной теме)');
+  assertTrue(/--mm-bg-blur:rgba\(234,241,251,\.86\);/.test(light), 'матовая шапка — в цвет нового фона');
+  assertTrue(/--mm-tile:#F7F9FC;/.test(light), 'плитки Доходы/Расходы остаются светло-серыми');
+  assertTrue(/--mm-card:#FFFFFF;/.test(light), 'карточки остаются белыми на голубом фоне');
+  assertTrue(/\.nic-card\{background:var\(--mm-card\);border:1px solid var\(--mm-card-border\);border-radius:var\(--mm-radius\);box-shadow:var\(--mm-shadow\);/.test(mm),
+    'финансовая карточка: граница 1px, мягкая тень, прежний радиус');
   // палитра включается только на Главной: токены переопределены на .app при активном #scrRecords
   assertTrue(/\.app:has\(#scrRecords\.active\)\{\s*--text:var\(--mm-text\); --muted:var\(--mm-muted\);/.test(mm), 'токены текста переопределены только для Главной');
   assertTrue(/--income:var\(--mm-income\);/.test(mm) && /--expense:var\(--mm-expense\);/.test(mm), 'доходы/расходы — цвета постановки на Главной');
@@ -55,7 +64,7 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
 {
   assertTrue(/\.app:has\(#scrRecords\.active\) \.finance-ambient\{display:none\}/.test(mm), 'сцена .finance-ambient на Главной не рисуется');
   assertTrue(/\.app:has\(\.immersive\.active\) \.finance-ambient\{display:block\}/.test(css), 'на остальных immersive-экранах сцена осталась');
-  assertTrue(/\.app:has\(#scrRecords\.active\)\{[^}]*background:var\(--mm-bg\)\}/.test(mm), 'фон Главной — #F7F9FC');
+  assertTrue(/\.app:has\(#scrRecords\.active\)\{[^}]*background:var\(--mm-bg\)\}/.test(mm), 'фон Главной — --mm-bg (#EAF1FB, TASK_068)');
   assertTrue(/html:has\(#scrRecords\.active\):not\(:has\(\.overlay\.show\)\)\{background:var\(--mm-bg\)\}/.test(mm),
     'системная область сверху на Главной — цвет фона Главной (корневой html, TASK_066)');
   const sync = fnSource('syncStatusBarColor') || '';
@@ -189,7 +198,7 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
   assertTrue(/<div class="home-note">\$\{esc\(t\.note\)\}<\/div>/.test(row), 'заметка — отдельной строкой с переносом');
   assertTrue(/openSheet\(r\.dataset\.id\)/.test(fnSource('renderRecent') || ''), 'тап по записи — прежний openSheet(id)');
   assertTrue(/\.home-tx \.home-note\{[^}]*white-space:normal;overflow-wrap:anywhere\}/.test(mm), 'длинные описания переносятся');
-  assertTrue(/#scrRecords \.home-daycard\{border:none;border-radius:20px;box-shadow:var\(--mm-shadow\);background:var\(--mm-card\)\}/.test(mm), 'белые скруглённые карточки');
+  assertTrue(/#scrRecords \.home-daycard\{border:1px solid var\(--mm-card-border\);border-radius:20px;box-shadow:var\(--mm-shadow\);background:var\(--mm-card\)\}/.test(mm), 'белые скруглённые карточки операций с тонкой границей (TASK_068)');
   // dayLabelShort в vm
   const ctx = {};
   vm.createContext(ctx);

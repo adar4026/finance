@@ -1,5 +1,5 @@
 // Service worker — офлайн-кэш приложения
-const CACHE = 'finance-v204';
+const CACHE = 'finance-v205';
 // TASK_061: версия скриптов = номер кэша. index.html подключает локальные
 // скрипты как js/…?v=200, precache кладёт их под теми же URL — HTML всегда
 // получает «свой» JS (и онлайн, и офлайн), HTTP-кэш GitHub Pages (max-age=600)
