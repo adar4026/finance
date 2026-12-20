@@ -9,6 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.6.2] — 2026-12-20
+
+### Changed
+
+- **Income distribution: three figures in one row** (`TASK_067B`). Under the bar the
+  two-column legend is replaced by three equal columns — Income (green `#19B86B`),
+  Expenses (red `#EF5054`) and Overspend (dark red `#AD292D`), or Remaining (green) when
+  income exceeds expenses. Each column has a coloured dot, a label and the amount in a
+  larger font; the row never wraps, and long amounts shrink to fit their column. The share
+  of expenses in income (e.g. «155,6% от доходов») moved to the right of the block title.
+  With overspending the bar shows income coverage (income / expenses, e.g. 64.3%) in red
+  and the overspend (35.7%) in dark red. With no income the whole bar is overspend and no
+  percentage is shown; with no transactions the three columns show muted zeros.
+
+### Fixed
+
+- Card amounts that overflowed their space by exactly one pixel were cut with an ellipsis
+  instead of being shrunk.
+
 ## [2.6.1] — 2026-12-20
 
 ### Fixed
