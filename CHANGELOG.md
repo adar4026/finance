@@ -9,6 +9,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.6.0] — 2026-12-20
+
+### Changed
+
+- **Home screen redesign — Modern Minimalism** (`TASK_067`). The home screen drops the blue
+  animated scene and uses a calm light background (`#F7F9FC`), white cards with very soft
+  shadows and a single blue accent (`#3478F6`); green and red are used for money only.
+  - **Net income card** (`#finCard`): the period result (income − expense) is the largest
+    number on the screen, green when positive and red when negative, with income and expense
+    tiles below it.
+  - **Income distribution**: a bar under the totals shows how much of the period's income was
+    spent (red) and how much is left (green), with the percentage and amount for each. With no
+    income no percentage is shown; when expenses exceed income the second value reads
+    «Перерасход» with the overspent amount. Computed by the new pure
+    `AF.Services.FinanceCard.distribution()` from the same `totals()` — no new aggregation.
+    It replaces the plain income/expense ratio bar from `TASK_053`.
+  - **Period selector**: the active mode (День / Неделя / Месяц / Год / Период) is a solid
+    blue pill with white text.
+  - **Transactions**: day groups show «Сегодня» / «Вчера» / weekday labels and small green and
+    red chips with the day's income and expense (in the base currency). Each row shows the
+    payee (or category) as its title, then time · category · account, and the note on its own
+    line; all text wraps. The «Записи» screen uses the same rows.
+  - **Add button**: a round blue «+» button floating above the tab bar on the home screen
+    (same action as before); the list reserves space so the last entry is never covered.
+  - **Tab bar** (all screens): a white full-width bar with a thin top border and blue active
+    tab instead of the floating glass capsule; it respects the iPhone safe area. Shrinking on
+    scroll is turned off.
+  - The system status area above the home screen now matches its background.
+
+Other screens (Analytics, Accounts, Budgets, «Записи», drawer, transaction page) keep their
+current look. Data, storage format and existing calculations are unchanged.
+
 ## [2.5.2] — 2026-10-18
 
 ### Fixed

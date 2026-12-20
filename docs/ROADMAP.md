@@ -971,6 +971,16 @@
     `.nav [742, 806, 64]`), градиент, тёмные волны, `theme-color`, `manifest.json` не тронуты.
     Тесты `3750 passed, 0 failed`. Требует проверки на физическом iPhone. См.
     [`docs/tasks/TASK_066_ROOT_CANVAS_STATUS_BAR_COLOR.md`](tasks/TASK_066_ROOT_CANVAS_STATUS_BAR_COLOR.md).
+63. **TASK_067_HOME_MODERN_MINIMALISM_REDESIGN** — `IN PROGRESS`, релиз **v2.6.0** /
+    `finance-v201` подготовлен локально, не опубликован. Редизайн Главной: фон `#F7F9FC`
+    без голубой сцены (только на Главной), NetIncomeCard (результат = доходы − расходы
+    крупно, плитки доходов/расходов, полоса «потрачено / осталось» через новую чистую
+    `FinanceCard.distribution()`), синий активный режим периода, группы дней с индикаторами
+    доходов/расходов, новая строка операции (общая с «Записями»), круглая синяя «＋»,
+    белая нижняя панель на всех экранах. Данные и расчёты не менялись. Тесты
+    `3801 passed, 0 failed`; проверено в браузере на 375 / 390 / 430 px. Требует публикации
+    и проверки на iPhone. См.
+    [`docs/tasks/TASK_067_HOME_MODERN_MINIMALISM_REDESIGN.md`](tasks/TASK_067_HOME_MODERN_MINIMALISM_REDESIGN.md).
 
 ## Пояснения
 
