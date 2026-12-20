@@ -83,15 +83,15 @@ const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
   const hb = ruleBody('.hero-balance') || '';
   assertTrue(!/background|border|box-shadow/.test(hb), '.hero-balance: без фона/рамки/тени (не карточка и не капсула)');
   // все id, которые заполняет renderFinanceCard(), на месте
-  ['fcVal', 'fcChg', 'fcEye', 'fcInc', 'fcExp', 'fcFlow', 'fcIncN', 'fcExpN', 'fcFlowN', 'fcMonthLabel', 'fcMonthPrev', 'fcMonthNext']
+  ['fcVal', 'fcChg', 'fcEye', 'fcInc', 'fcExp', 'fcIncN', 'fcExpN', 'fcMonthLabel', 'fcMonthPrev', 'fcMonthNext']
     .forEach(id => assertEqual((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1, `id="${id}" единственный и сохранён`));
-  assertTrue(/<div class="nic-stat-v ci2-v inc" id="fcInc">/.test(html) && /<div class="nic-flow ci2-v" id="fcFlow">/.test(html),
-    'значения показателей сохраняют класс .ci2-v (TASK_067: renderFinanceCard() переписывает className #fcFlow как "nic-flow ci2-v …")');
-  assertTrue(/flowEl\.className='nic-flow ci2-v'\+/.test(html), 'renderFinanceCard() сохраняет класс .nic-flow');
+  assertTrue(/<div class="nic-stat-v ci2-v inc" id="fcInc">/.test(html) && /<div class="nic-stat-v ci2-v exp" id="fcExp">/.test(html),
+    'значения показателей сохраняют класс .ci2-v');
+  // TASK_067C: крупный итог #fcFlow / #fcFlowN с Главной убран — renderFinanceCard() их не пишет
+  assertTrue(!/id="fcFlow"|id="fcFlowN"|\$\('#fcFlow'\)|\$\('#fcFlowN'\)/.test(html), 'крупного итога (#fcFlow) на Главной нет (TASK_067C)');
   const val = ruleBody('.hb-val') || '';
   assertTrue(/font-size:clamp\(/.test(val) && /font-weight:800/.test(val), 'баланс — крупный, responsive через clamp()');
-  assertTrue(/\.nic-card \.nic-flow\{[^}]*font-size:clamp\(/.test(css) && /\.nic-card \.nic-stat-v\{font-size:clamp\(/.test(css),
-    'показатели — responsive font-size через clamp() (TASK_067)');
+  assertTrue(/\.nic-card \.nic-stat-v\{font-size:clamp\(/.test(css), 'показатели — responsive font-size через clamp() (TASK_067)');
   // header на Главной
   assertTrue(/\.app:has\(\.immersive\.active\) \.topbar:not\(\.scrolled\)\{background:transparent\}/.test(css), 'header на Главной прозрачный (стекло .scrolled при прокрутке сохранено)');
   assertTrue(/\.app:has\(\.immersive\.active\) \.hdr-search\{flex:0 1 auto;width:min\(54%,208px\)/.test(css), 'поиск — компактная капсула по центру, не на всю ширину');

@@ -81,15 +81,19 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
 // ============ §4 — NetIncomeCard: результат, доходы, расходы, распределение ============
 {
   assertEqual((html.match(/id="finCard"/g) || []).length, 1, '#finCard один');
-  ['fcFlow', 'fcFlowN', 'fcInc', 'fcIncN', 'fcExp', 'fcExpN', 'fcDist', 'fcDistBar', 'fcDistSpent', 'fcDistLeft', 'fcDistOver',
+  ['fcInc', 'fcIncN', 'fcExp', 'fcExpN', 'fcDist', 'fcDistBar', 'fcDistSpent', 'fcDistLeft', 'fcDistOver',
     'fcDistShare', 'fcDistIncTxt', 'fcDistExpTxt', 'fcDistRestCol', 'fcDistRestLbl', 'fcDistRestTxt']
     .forEach(id => assertTrue(new RegExp(`id="${id}"`).test(home), `карточка: #${id} на Главной`));
-  const iFlow = home.indexOf('id="fcFlow"'), iInc = home.indexOf('id="fcInc"'), iExp = home.indexOf('id="fcExp"'), iDist = home.indexOf('id="fcDist"');
-  assertTrue(iFlow > -1 && iFlow < iInc && iInc < iExp && iExp < iDist, 'порядок: результат → доходы → расходы → распределение');
-  assertTrue(/Доходы − Расходы/.test(home), 'формула результата подписана');
+  const iCard = home.indexOf('id="finCard"'), iInc = home.indexOf('id="fcInc"'), iExp = home.indexOf('id="fcExp"'), iDist = home.indexOf('id="fcDist"');
+  assertTrue(iCard > -1 && iCard < iInc && iInc < iExp && iExp < iDist, 'порядок: доходы → расходы → распределение');
+  // TASK_067C: по образцу пользователя карточка начинается сразу с плиток
+  assertTrue(/<section class="nic-card" id="finCard" aria-label="Доходы и расходы за период">\s*<div class="nic-summary">/.test(home), 'карточка начинается с плиток Доходы/Расходы (TASK_067C)');
+  const homeCode = home.replace(/<!--[\s\S]*?-->/g, '');
+  assertTrue(!/Финансовый результат|Доходы − Расходы|id="fcFlow"|nic-head|nic-formula/.test(homeCode) && !/\.nic-flow|\.nic-head|\.nic-formula|\.nic-period/.test(mm),
+    'заголовок «Финансовый результат», крупный итог и формула убраны (TASK_067C)');
   assertTrue(!/fcRatio|hb-ratio|hb-stats/.test(html.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '')), 'шкала TASK_053 (#fcRatio) и .hb-stats убраны полностью');
-  assertTrue(/\.nic-card \.nic-flow\.flow-pos\{color:var\(--mm-income\)\}/.test(mm) && /\.nic-card \.nic-flow\.flow-neg\{color:var\(--mm-expense\)\}/.test(mm),
-    'положительный результат зелёный, отрицательный красный');
+  assertTrue(/\.nic-card \.nic-stat-v\.inc\{color:var\(--mm-income\)\}/.test(mm) && /\.nic-card \.nic-stat-v\.exp\{color:var\(--mm-expense\)\}/.test(mm),
+    'доходы зелёные, расходы красные');
   assertTrue(/\.nic-bar-spent\{background:var\(--mm-dist-exp\)\}/.test(mm) && /\.nic-bar-left\{background:var\(--mm-dist-inc\)\}/.test(mm),
     'полоса: красное — потрачено, зелёное — осталось (TASK_067B: цвета блока)');
   assertTrue(/renderIncomeDistribution\(FC\.distribution\(totals\)\);/.test(script), 'распределение — из того же totals(), без своей агрегации');
@@ -165,11 +169,10 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
 // ============ §5a — TASK_067A: компактная карточка и крупные суммы без обрезки ============
 {
   assertTrue(/\.nic-card\{[^}]*padding:16px 18px 16px/.test(mm), 'карточка: вертикальные поля 16px (было 18)');
-  assertTrue(/\.nic-summary\{[^}]*margin-top:12px\}/.test(mm) && /\.nic-dist\{margin-top:14px\}/.test(mm), 'меньше вертикальных отступов между блоками');
-  assertTrue(/\.nic-card \.nic-flow\{[^}]*font-size:clamp\(32px,10vw,42px\)/.test(mm), 'крупный результат сохранён');
+  assertTrue(/\.nic-summary\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\);gap:10px\}/.test(mm) && /\.nic-dist\{margin-top:14px\}/.test(mm), 'плитки — первый блок карточки, распределение под ними');
   const fit = fnSource('fitCardAmount') || '';
   assertTrue(/el\.style\.fontSize='';/.test(fit) && /while\(el\.scrollWidth>el\.clientWidth&&px>minPx\)/.test(fit), 'fitCardAmount: уменьшает кегль, пока сумма не поместится');
-  assertTrue(/fitCardAmount\(flowEl,22\);fitCardAmount\(\$\('#fcInc'\),13\);fitCardAmount\(\$\('#fcExp'\),13\);/.test(script), 'результат, доходы и расходы подгоняются по ширине');
+  assertTrue(/fitCardAmount\(\$\('#fcInc'\),13\);fitCardAmount\(\$\('#fcExp'\),13\);/.test(script), 'доходы и расходы подгоняются по ширине');
   assertEqual((script.match(/function fitAmount\(/g) || []).length, 1, 'fitAmount() страницы операции не перекрыта');
 }
 
@@ -226,7 +229,7 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
 
 // ============ §9 — адаптивность: ничего не шире экрана ============
 {
-  assertTrue(/\.nic-card \.nic-flow\{[^}]*white-space:nowrap;overflow:hidden;text-overflow:ellipsis/.test(mm), 'крупная сумма не выталкивает карточку');
+  assertTrue(/\.nic-card \.nic-stat-v\{[^}]*white-space:nowrap;overflow:hidden;text-overflow:ellipsis/.test(mm), 'крупная сумма не выталкивает карточку');
   assertTrue(/\.nic-dist-cols\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(mm), 'распределение — три ужимаемые колонки в одну линию');
   assertTrue(/\.home-tx \.home-sub \.home-acc\{display:inline-block;max-width:100%/.test(mm), 'название счёта не шире строки');
 }

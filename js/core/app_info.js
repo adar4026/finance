@@ -12,7 +12,7 @@
 window.AF = window.AF || {};
 AF.AppInfo = {
   name: 'LexMoney',
-  version: '2.6.2',        // semantic version — MAJOR.MINOR.PATCH
+  version: '2.6.3',        // semantic version — MAJOR.MINOR.PATCH
   releasedAt: '2026-12-20', // фиксированная дата релиза, ISO YYYY-MM-DD (не дата устройства)
   // Зарезервировано под будущий экран «Что нового». Когда появится —
   // ReleaseInfo станет тапабельным без правок вёрстки (см. renderReleaseInfo).

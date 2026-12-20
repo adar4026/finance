@@ -28,48 +28,48 @@
 <!-- TASK_061: ?v= у локальных скриптов = номер кэша в sw.js (finance-vNNN). HTML всегда
      получает «свой» JS: HTTP-кэш GitHub Pages (max-age=600) не смешает новый HTML со старым JS.
      Поднимается вместе с cache version при каждом релизе (tests/pwa_cache.test.js). -->
-<script src="js/core/result.js?v=203"></script>
-<script src="js/core/ids.js?v=203"></script>
-<script src="js/core/app_info.js?v=203"></script>
+<script src="js/core/result.js?v=204"></script>
+<script src="js/core/ids.js?v=204"></script>
+<script src="js/core/app_info.js?v=204"></script>
 <!-- TASK_015: подключается ДО store.js — migrate() при первом load() должен
      видеть сервис. Если файл почему-то не приехал (CDN-рассинхронизация),
      приложение стартует без нормализации метаданных, но не падает. -->
-<script src="js/services/tx_meta_service.js?v=203"></script>
+<script src="js/services/tx_meta_service.js?v=204"></script>
 <!-- TASK_023: тоже ДО store.js — migrate() нормализует settings.security при
      первом load(). Если файл не приехал, приложение стартует с прежним
      поведением блокировки (код на входе) и не падает. -->
-<script src="js/services/security_service.js?v=203"></script>
+<script src="js/services/security_service.js?v=204"></script>
 <!-- TASK_044: тоже ДО store.js — migrate() нормализует time операций при
      первом load(); тот же сервис задаёт порядок операций внутри дня. -->
-<script src="js/services/tx_time_service.js?v=203"></script>
-<script src="js/database/store.js?v=203"></script>
-<script src="js/services/currency_service.js?v=203"></script>
-<script src="js/services/account_service.js?v=203"></script>
-<script src="js/services/tx_form_service.js?v=203"></script>
-<script src="js/services/period_service.js?v=203"></script>
-<script src="js/services/place_breakdown_service.js?v=203"></script>
-<script src="js/services/finance_card_service.js?v=203"></script>
-<script src="js/services/analytics_service.js?v=203"></script>
-<script src="js/services/budget_service.js?v=203"></script>
-<script src="js/services/goal_service.js?v=203"></script>
-<script src="js/services/forecast_service.js?v=203"></script>
+<script src="js/services/tx_time_service.js?v=204"></script>
+<script src="js/database/store.js?v=204"></script>
+<script src="js/services/currency_service.js?v=204"></script>
+<script src="js/services/account_service.js?v=204"></script>
+<script src="js/services/tx_form_service.js?v=204"></script>
+<script src="js/services/period_service.js?v=204"></script>
+<script src="js/services/place_breakdown_service.js?v=204"></script>
+<script src="js/services/finance_card_service.js?v=204"></script>
+<script src="js/services/analytics_service.js?v=204"></script>
+<script src="js/services/budget_service.js?v=204"></script>
+<script src="js/services/goal_service.js?v=204"></script>
+<script src="js/services/forecast_service.js?v=204"></script>
 <!-- TASK_061: регулярные платежи — после forecast_service (использует его даты) -->
-<script src="js/services/recurring_service.js?v=203"></script>
-<script src="js/services/health_score_service.js?v=203"></script>
-<script src="js/services/xlsx_writer_service.js?v=203"></script>
-<script src="js/services/export_service.js?v=203"></script>
-<script src="js/services/backup_service.js?v=203"></script>
-<script src="js/services/csv_parser_service.js?v=203"></script>
-<script src="js/services/import_source_service.js?v=203"></script>
-<script src="js/services/import_mapping_service.js?v=203"></script>
-<script src="js/services/import_service.js?v=203"></script>
+<script src="js/services/recurring_service.js?v=204"></script>
+<script src="js/services/health_score_service.js?v=204"></script>
+<script src="js/services/xlsx_writer_service.js?v=204"></script>
+<script src="js/services/export_service.js?v=204"></script>
+<script src="js/services/backup_service.js?v=204"></script>
+<script src="js/services/csv_parser_service.js?v=204"></script>
+<script src="js/services/import_source_service.js?v=204"></script>
+<script src="js/services/import_mapping_service.js?v=204"></script>
+<script src="js/services/import_service.js?v=204"></script>
 <!-- TASK_016 -->
-<script src="js/services/category_taxonomy_service.js?v=203"></script>
-<script src="js/services/demo_data_service.js?v=203"></script>
-<script src="js/services/search_service.js?v=203"></script>
-<script src="js/services/haptics_service.js?v=203"></script>
-<script src="js/services/amount_input_service.js?v=203"></script>
-<script src="js/ui/hero_canvas.js?v=203"></script>
+<script src="js/services/category_taxonomy_service.js?v=204"></script>
+<script src="js/services/demo_data_service.js?v=204"></script>
+<script src="js/services/search_service.js?v=204"></script>
+<script src="js/services/haptics_service.js?v=204"></script>
+<script src="js/services/amount_input_service.js?v=204"></script>
+<script src="js/ui/hero_canvas.js?v=204"></script>
 <style>
   /* Alex Finance Design Tokens (Product Book Part 2/4) */
   :root, [data-theme="light"]{
@@ -2417,17 +2417,8 @@
   /* --- NetIncomeCard --- */
   .nic-card{background:var(--mm-card);border-radius:var(--mm-radius);box-shadow:var(--mm-shadow);padding:16px 18px 16px;
     min-width:0;overflow:hidden}
-  .nic-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
-  .nic-label{font-size:14px;font-weight:600;color:var(--mm-muted);min-width:0}
-  .nic-period{flex:none;font-size:12px;font-weight:600;color:var(--mm-blue);background:var(--mm-blue-soft);
-    padding:4px 10px;border-radius:999px;white-space:nowrap}
-  .nic-card .nic-flow{display:block;font-size:clamp(32px,10vw,42px);font-weight:800;letter-spacing:-1.2px;line-height:1.1;
-    margin-top:4px;color:var(--mm-text);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .nic-card .nic-flow.flow-pos{color:var(--mm-income)}
-  .nic-card .nic-flow.flow-neg{color:var(--mm-expense)}
-  .nic-formula{font-size:12px;color:var(--mm-muted);margin-top:2px}
-  /* IncomeExpenseSummary */
-  .nic-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+  /* IncomeExpenseSummary — TASK_067C: первый блок карточки (без заголовка и крупного итога) */
+  .nic-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
   .nic-stat{background:var(--mm-tile);border-radius:16px;padding:10px 12px 10px;min-width:0}
   .nic-stat-top{display:flex;align-items:center;gap:7px;min-width:0}
   .nic-ic{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center}
@@ -2607,20 +2598,15 @@
     <!-- TASK_049: метка «Общий баланс» + сумма + строка изменения (#fcVal/#fcChg/#fcEye)
          перенесены в боковую шторку (#drawerBalance) — не продублированы, тот же
          renderFinanceCard() пишет в те же id независимо от их места в DOM. На Главной
-         остаётся только Доходы/Расходы/Поток, первым блоком под переключателем месяца.
-         Id (#fcInc/#fcExp/#fcFlow, #fcIncN/#fcExpN/#fcFlowN) и класс .ci2-v сохранены. -->
-    <!-- TASK_067 (Modern Minimalism): NetIncomeCard — главная белая карточка Главной.
-         Финансовый результат (#fcFlow = Доходы − Расходы) крупно, ниже IncomeExpenseSummary
-         (Доходы/Расходы, ids #fcInc/#fcExp/#fcIncN/#fcExpN сохранены) и IncomeDistribution
-         (#fcDist*: потрачено/осталось от доходов, вместо шкалы TASK_053 #fcRatio). Все значения
-         пишет renderFinanceCard() из одного totals() — новых агрегаций нет. -->
-    <section class="nic-card" id="finCard" aria-label="Финансовый результат периода">
-      <div class="nic-head">
-        <span class="nic-label">Финансовый результат</span>
-        <span class="nic-period" id="fcFlowN">за период</span>
-      </div>
-      <div class="nic-flow ci2-v" id="fcFlow">+€0</div>
-      <div class="nic-formula">Доходы − Расходы</div>
+         остаётся сводка доходов и расходов, первым блоком под переключателем месяца.
+         Id (#fcInc/#fcExp, #fcIncN/#fcExpN) и класс .ci2-v сохранены. -->
+    <!-- TASK_067 (Modern Minimalism): NetIncomeCard — главная белая карточка Главной:
+         IncomeExpenseSummary (Доходы/Расходы, ids #fcInc/#fcExp/#fcIncN/#fcExpN) и
+         IncomeDistribution (#fcDist*). TASK_067C: по образцу пользователя карточка начинается
+         сразу с плиток — заголовок «Финансовый результат», крупный итог (#fcFlow) и формула
+         убраны; результат периода виден в третьей колонке распределения (Перерасход/Остаток).
+         Все значения пишет renderFinanceCard() из одного totals() — новых агрегаций нет. -->
+    <section class="nic-card" id="finCard" aria-label="Доходы и расходы за период">
       <div class="nic-summary">
         <div class="nic-stat inc">
           <div class="nic-stat-top"><span class="nic-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="nic-stat-l">Доходы</span></div>
@@ -4287,17 +4273,13 @@ function renderFinanceCard(){
   // Нижние показатели
   $('#fcInc').textContent='+'+num(totals.income);
   $('#fcExp').textContent='−'+num(totals.expense);
-  const flowEl=$('#fcFlow');
-  flowEl.textContent=(totals.flow>=0?'+':'−')+num(Math.abs(totals.flow));
-  flowEl.className='nic-flow ci2-v'+(totals.flow>eps?' flow-pos':totals.flow<-eps?' flow-neg':'');
   $('#fcIncN').textContent=totals.incomeCount+' '+plural(totals.incomeCount,'операция','операции','операций');
   $('#fcExpN').textContent=totals.expenseCount+' '+plural(totals.expenseCount,'операция','операции','операций');
-  $('#fcFlowN').textContent=suf;
 
   // TASK_067: IncomeDistribution — «потрачено / осталось» от доходов, из того же totals()
   // (FC.distribution — производная, без своей агрегации). Без доходов процентов нет вовсе.
   renderIncomeDistribution(FC.distribution(totals));
-  fitCardAmount(flowEl,22);fitCardAmount($('#fcInc'),13);fitCardAmount($('#fcExp'),13);
+  fitCardAmount($('#fcInc'),13);fitCardAmount($('#fcExp'),13);
   ['#fcDistIncTxt','#fcDistExpTxt','#fcDistRestTxt'].forEach(k=>fitCardAmount($(k),10));
 }
 // TASK_067 / 067A / 067B: IncomeDistribution в NetIncomeCard. Ширины сегментов — d.spentPct /
