@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.6.3] — 2026-12-20
+
+### Changed
+
+- **Home card starts with the income and expense tiles** (`TASK_067C`). Following the
+  user's reference screenshot, the «Финансовый результат» heading with the period label, the
+  large result figure and the «Доходы − Расходы» caption are removed from the top of the
+  Home card. The card now opens with the Income and Expenses tiles, followed by the
+  «Распределение доходов» block; the period's result stays visible there as Overspend or
+  Remaining. Nothing else on Home changes.
+
 ## [2.6.2] — 2026-12-20
 
 ### Changed

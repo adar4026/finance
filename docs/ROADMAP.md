@@ -993,6 +993,11 @@
     показателя в одну линию — Доходы · Расходы · Перерасход/Остаток, цвета `#19B86B /
     #EF5054 / #AD292D`, полоса перерасхода 64,3% + 35,7%. Тесты `3840 passed, 0 failed`. См.
     [`docs/tasks/TASK_067B_INCOME_DISTRIBUTION_THREE_COLUMNS.md`](tasks/TASK_067B_INCOME_DISTRIBUTION_THREE_COLUMNS.md).
+66. **TASK_067C_HOME_SUMMARY_STRUCTURE** — `IN PROGRESS`, релиз **v2.6.3** / `finance-v204`
+    (подготовлен, не опубликован). По образцу пользователя карточка Главной начинается сразу
+    с плиток Доходы/Расходы, ниже «Распределение доходов»; заголовок «Финансовый
+    результат», крупный итог и формула убраны. Тесты `3836 passed, 0 failed`. См.
+    [`docs/tasks/TASK_067C_HOME_SUMMARY_STRUCTURE.md`](tasks/TASK_067C_HOME_SUMMARY_STRUCTURE.md).
 
 ## Пояснения
 
