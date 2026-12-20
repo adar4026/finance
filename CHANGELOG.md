@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.6.4] — 2026-12-20
+
+### Changed
+
+- **Home cards stand out from the background** (`TASK_068`). The Home background is now a
+  light blue `#EAF1FB` instead of near-white `#F7F9FC`, while the cards stay white. The
+  finance card and the transaction cards get a thin `1px #E8ECF3` border and a very soft
+  shadow (`0 4px 18px rgba(25,40,70,0.045)`); the light-grey Income and Expenses tiles,
+  corner radii and sizes are unchanged. The header while scrolling and the top system area
+  follow the new background. In the dark theme the cards get a barely visible border; the
+  background and shadow are unchanged.
+
 ## [2.6.3] — 2026-12-20
 
 ### Changed
