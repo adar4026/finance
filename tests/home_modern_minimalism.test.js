@@ -82,7 +82,7 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
 {
   assertEqual((html.match(/id="finCard"/g) || []).length, 1, '#finCard один');
   ['fcFlow', 'fcFlowN', 'fcInc', 'fcIncN', 'fcExp', 'fcExpN', 'fcDist', 'fcDistBar', 'fcDistSpent', 'fcDistLeft', 'fcDistOver',
-    'fcDistSpentLbl', 'fcDistSpentTxt', 'fcDistLeftTxt', 'fcDistLeftLbl', 'fcDistLeftRow', 'fcDistNote']
+    'fcDistShare', 'fcDistIncTxt', 'fcDistExpTxt', 'fcDistRestCol', 'fcDistRestLbl', 'fcDistRestTxt']
     .forEach(id => assertTrue(new RegExp(`id="${id}"`).test(home), `карточка: #${id} на Главной`));
   const iFlow = home.indexOf('id="fcFlow"'), iInc = home.indexOf('id="fcInc"'), iExp = home.indexOf('id="fcExp"'), iDist = home.indexOf('id="fcDist"');
   assertTrue(iFlow > -1 && iFlow < iInc && iInc < iExp && iExp < iDist, 'порядок: результат → доходы → расходы → распределение');
@@ -90,68 +90,76 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
   assertTrue(!/fcRatio|hb-ratio|hb-stats/.test(html.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '')), 'шкала TASK_053 (#fcRatio) и .hb-stats убраны полностью');
   assertTrue(/\.nic-card \.nic-flow\.flow-pos\{color:var\(--mm-income\)\}/.test(mm) && /\.nic-card \.nic-flow\.flow-neg\{color:var\(--mm-expense\)\}/.test(mm),
     'положительный результат зелёный, отрицательный красный');
-  assertTrue(/\.nic-bar-spent\{background:var\(--mm-expense\)\}/.test(mm) && /\.nic-bar-left\{background:var\(--mm-income\)\}/.test(mm),
-    'полоса: красное — потрачено, зелёное — осталось');
+  assertTrue(/\.nic-bar-spent\{background:var\(--mm-dist-exp\)\}/.test(mm) && /\.nic-bar-left\{background:var\(--mm-dist-inc\)\}/.test(mm),
+    'полоса: красное — потрачено, зелёное — осталось (TASK_067B: цвета блока)');
   assertTrue(/renderIncomeDistribution\(FC\.distribution\(totals\)\);/.test(script), 'распределение — из того же totals(), без своей агрегации');
   assertTrue(/\.nic-summary\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/.test(mm), 'доходы/расходы — две колонки, не переполняются');
 }
 
-// ============ §5 — renderIncomeDistribution() в vm (TASK_067A: перерасход, пустой период) ============
+// ============ §5 — renderIncomeDistribution() в vm (TASK_067B: три колонки) ============
 {
   const src = fnSource('fmtSharePct') + '\n' + fnSource('renderIncomeDistribution');
   assertTrue(!!fnSource('renderIncomeDistribution'), 'renderIncomeDistribution найдена');
   const els = {};
   const mk = () => ({ textContent: '', className: '', style: {}, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } });
-  ['#fcDist', '#fcDistBar', '#fcDistSpent', '#fcDistLeft', '#fcDistOver', '#fcDistSpentLbl', '#fcDistLeftRow', '#fcDistLeftLbl', '#fcDistSpentTxt', '#fcDistLeftTxt']
-    .forEach(k => { els[k] = mk(); });
+  ['#fcDist', '#fcDistBar', '#fcDistSpent', '#fcDistLeft', '#fcDistOver', '#fcDistShare', '#fcDistIncTxt', '#fcDistExpTxt',
+    '#fcDistRestCol', '#fcDistRestLbl', '#fcDistRestTxt'].forEach(k => { els[k] = mk(); });
   // пробелы разрядов/дробей из ICU (U+00A0 / U+202F) приводим к обычному — сравниваем смысл, а не вид пробела
   const sp = x => String(x).replace(/[\u00a0\u202f]/g, ' ');
-  const fmt = n => sp('€' + n.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  const fmt = n => '€' + n.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const ctx = { $: s => els[s], num: fmt };
   vm.createContext(ctx);
   vm.runInContext(src, ctx);
-  const txt = () => els['#fcDistSpentTxt'].textContent + ' ' + els['#fcDistLeftTxt'].textContent + ' ' + els['#fcDistBar'].attrs['aria-label'];
+  const cols = () => [els['#fcDistIncTxt'], els['#fcDistExpTxt'], els['#fcDistRestLbl'], els['#fcDistRestTxt']].map(e => sp(e.textContent));
   const widths = () => ['#fcDistSpent', '#fcDistLeft', '#fcDistOver'].map(k => els[k].style.width);
-  // обычный период
+  const all = () => cols().join(' ') + ' ' + els['#fcDistShare'].textContent + ' ' + els['#fcDistBar'].attrs['aria-label'];
+  // 1. перерасход — пример постановки
+  const inc = 866.68, exp = 1348.55;
+  ctx.renderIncomeDistribution({ hasData: true, hasIncome: true, isOver: true, sharePct: exp / inc * 100,
+    spentPct: inc / exp * 100, leftPct: 0, overPct: 100 - inc / exp * 100,
+    spentLabelPct: 156, leftLabelPct: 0, income: inc, spent: exp, left: 0, over: 481.87 });
+  assertEqual(cols(), ['€866,68', '€1 348,55', 'Перерасход', '€481,87'], 'перерасход: Доходы · Расходы · Перерасход');
+  assertEqual(els['#fcDistRestCol'].className, 'nic-col rest over', 'третья колонка — тёмно-красная (.over)');
+  assertEqual([els['#fcDist'].className, sp(els['#fcDistShare'].textContent)], ['nic-dist is-over', '155,6% от доходов'],
+    'процент расходов от доходов — отдельно, справа от заголовка');
+  assertEqual(widths().map(w => Math.round(parseFloat(w) * 10) / 10), [64.3, 0, 35.7], 'полоса: 64,3% красный + 35,7% тёмно-красный');
+  // 2. положительный результат
   ctx.renderIncomeDistribution({ hasData: true, hasIncome: true, isOver: false, sharePct: 62, spentPct: 62, leftPct: 38, overPct: 0,
-    spentLabelPct: 62, leftLabelPct: 38, spent: 1240, left: 760, over: 0 });
-  assertEqual(widths(), ['62%', '38%', '0%'], 'обычный период: потрачено + осталось, сегмента превышения нет');
-  assertEqual([els['#fcDistSpentLbl'].textContent, sp(els['#fcDistSpentTxt'].textContent)], ['Потрачено', '62% · €1 240,00'], 'потрачено: процент и сумма');
-  assertEqual([els['#fcDistLeftLbl'].textContent, els['#fcDistLeftTxt'].textContent], ['Осталось', '38% · €760,00'], 'осталось: процент и сумма');
-  assertEqual(els['#fcDist'].className, 'nic-dist', 'обычное состояние без модификаторов');
-  // пример из постановки TASK_067A
-  ctx.renderIncomeDistribution({ hasData: true, hasIncome: true, isOver: true, sharePct: 1348.55 / 866.68 * 100,
-    spentPct: 866.68 / 1348.55 * 100, leftPct: 0, overPct: 100 - 866.68 / 1348.55 * 100,
-    spentLabelPct: 156, leftLabelPct: 0, spent: 1348.55, left: 0, over: 481.87 });
-  assertEqual(els['#fcDist'].className, 'nic-dist is-over', 'перерасход — модификатор is-over');
-  assertEqual([els['#fcDistSpentLbl'].textContent, sp(els['#fcDistSpentTxt'].textContent)], ['Расходы от доходов', '155,6% · €1 348,55'],
-    'фактический процент расходов от доходов с одной десятичной');
-  assertEqual([els['#fcDistLeftLbl'].textContent, els['#fcDistLeftTxt'].textContent], ['Перерасход', '€481,87'], 'сумма перерасхода');
-  assertTrue(parseFloat(els['#fcDistSpent'].style.width) > 64 && parseFloat(els['#fcDistOver'].style.width) > 35 && els['#fcDistLeft'].style.width === '0%',
-    'полоса: 100% доходов + отдельный сегмент превышения');
-  assertTrue(/over/.test(els['#fcDistLeftRow'].className), 'перерасход помечен классом .over');
-  // доходов нет, расходы есть
+    spentLabelPct: 62, leftLabelPct: 38, income: 2000, spent: 1240, left: 760, over: 0 });
+  assertEqual(cols(), ['€2 000,00', '€1 240,00', 'Остаток', '€760,00'], 'положительный результат: третий показатель «Остаток»');
+  assertEqual([els['#fcDistRestCol'].className, els['#fcDist'].className, els['#fcDistShare'].textContent], ['nic-col rest', 'nic-dist', '62% от доходов'],
+    'остаток — зелёный, без модификаторов');
+  assertEqual(widths(), ['62%', '38%', '0%'], 'полоса: потрачено + осталось от доходов');
+  // 3. нулевые доходы
   ctx.renderIncomeDistribution({ hasData: true, hasIncome: false, isOver: true, sharePct: null, spentPct: 0, leftPct: 0, overPct: 100,
-    spentLabelPct: null, leftLabelPct: null, spent: 250, left: 0, over: 250 });
-  assertEqual(els['#fcDist'].className, 'nic-dist is-noincome', 'нулевые доходы — модификатор is-noincome');
-  assertTrue(!/%|null|NaN|Infinity/.test(txt()), 'нулевые доходы: нет процентов и null/NaN/Infinity');
-  assertEqual([els['#fcDistSpentLbl'].textContent, els['#fcDistSpentTxt'].textContent, els['#fcDistLeftLbl'].textContent], ['Расходы', '€250,00', 'Доходов нет'],
-    'нулевые доходы: сумма расходов и «Доходов нет»');
-  // нет операций
+    spentLabelPct: null, leftLabelPct: null, income: 0, spent: 250, left: 0, over: 250 });
+  assertEqual(cols(), ['€0,00', '€250,00', 'Перерасход', '€250,00'], 'нулевые доходы: расходы и весь перерасход');
+  assertEqual([els['#fcDist'].className, els['#fcDistShare'].textContent], ['nic-dist is-noincome', 'доходов нет'], 'процент от нуля не считается');
+  assertTrue(!/%|null|NaN|Infinity|undefined/.test(all()), 'нулевые доходы: нет процентов и null/NaN/Infinity');
+  // 4. нет операций
   ctx.renderIncomeDistribution({ hasData: false, hasIncome: false, isOver: false, sharePct: null, spentPct: 0, leftPct: 0, overPct: 0,
-    spentLabelPct: null, leftLabelPct: null, spent: 0, left: 0, over: 0 });
-  assertEqual(els['#fcDist'].className, 'nic-dist is-empty', 'нет операций — модификатор is-empty (вместо легенды — строка)');
+    spentLabelPct: null, leftLabelPct: null, income: 0, spent: 0, left: 0, over: 0 });
+  assertEqual(cols(), ['€0,00', '€0,00', 'Остаток', '€0,00'], 'нет операций: три нуля, третий — «Остаток»');
+  assertEqual([els['#fcDist'].className, els['#fcDistShare'].textContent], ['nic-dist is-empty', 'нет операций'], 'пустое состояние');
   assertEqual(widths(), ['0%', '0%', '0%'], 'нет операций — нейтральная полоса');
-  assertTrue(!/%|null|NaN|Infinity/.test(txt()), 'нет операций: без процентов');
-  // доля меньше 0,5% — «<1%», не «0%»
+  assertTrue(!/%|null|NaN|Infinity|undefined/.test(all()), 'нет операций: без процентов и NaN');
+  // 5. очень большие суммы и крошечная доля
   ctx.renderIncomeDistribution({ hasData: true, hasIncome: true, isOver: false, sharePct: 0.1, spentPct: 0.1, leftPct: 99.9, overPct: 0,
-    spentLabelPct: 0, leftLabelPct: 100, spent: 1, left: 999, over: 0 });
-  assertEqual([els['#fcDistSpentTxt'].textContent, els['#fcDistLeftTxt'].textContent], ['<1% · €1,00', '>99% · €999,00'], 'крошечная доля — «<1%» / «>99%»');
-  // CSS: превышение — другой оттенок красного
-  assertTrue(/--mm-expense-deep:#[0-9A-Fa-f]{6};/.test(light) && /--mm-expense-deep:#[0-9A-Fa-f]{6};/.test(dark), '--mm-expense-deep задан в обеих темах');
-  assertTrue(/\.nic-bar-over\{background:var\(--mm-expense-deep\)/.test(mm), 'сегмент превышения — --mm-expense-deep');
-  assertTrue(/\.nic-dist\.is-empty \.nic-dist-legend\{display:none\}/.test(mm) && /\.nic-dist\.is-empty \.nic-dist-note\{display:block\}/.test(mm),
-    'пустой период — строка вместо легенды');
+    spentLabelPct: 0, leftLabelPct: 100, income: 12345678.9, spent: 12345.68, left: 12333333.22, over: 0 });
+  assertEqual(cols(), ['€12 345 678,90', '€12 345,68', 'Остаток', '€12 333 333,22'], 'очень большие суммы выводятся полностью');
+  assertEqual(els['#fcDistShare'].textContent, '<1% от доходов', 'крошечная доля — «<1%», не «0%»');
+  // CSS: цвета постановки, три колонки, без переноса
+  assertTrue(/--mm-dist-inc:#19B86B; --mm-dist-exp:#EF5054; --mm-dist-over:#AD292D;/.test(light), 'цвета блока: #19B86B / #EF5054 / #AD292D');
+  assertTrue(/--mm-dist-inc:#[0-9A-Fa-f]{6}; --mm-dist-exp:#[0-9A-Fa-f]{6}; --mm-dist-over:#[0-9A-Fa-f]{6};/.test(dark), 'цвета блока заданы и в тёмной теме');
+  assertTrue(/\.nic-bar-over\{background:var\(--mm-dist-over\)/.test(mm), 'сегмент перерасхода — тёмно-красный');
+  assertTrue(/\.nic-col\.inc \.nic-col-v\{color:var\(--mm-dist-inc\)\}/.test(mm) && /\.nic-col\.exp \.nic-col-v\{color:var\(--mm-dist-exp\)\}/.test(mm)
+    && /\.nic-col\.rest \.nic-col-v\{color:var\(--mm-dist-inc\)\}/.test(mm) && /\.nic-col\.rest\.over \.nic-col-v\{color:var\(--mm-dist-over\)\}/.test(mm),
+    'доходы и остаток — зелёные, расходы — красные, перерасход — тёмно-красный');
+  assertTrue(/\.nic-col-v\{[^}]*font-size:17px[^}]*white-space:nowrap/.test(mm), 'сумма крупным шрифтом, без переноса');
+  assertTrue(/\['#fcDistIncTxt','#fcDistExpTxt','#fcDistRestTxt'\]\.forEach\(k=>fitCardAmount\(\$\(k\),10\)\);/.test(script), 'длинные суммы колонок — адаптивный кегль');
+  assertTrue(!/nic-leg|nic-dist-legend|fcDistNote|mm-expense-deep/.test(html), 'старая двухколоночная легенда удалена');
+  const order = ['fcDistBar', 'fcDistIncTxt', 'fcDistExpTxt', 'fcDistRestTxt'].map(id => home.indexOf(`id="${id}"`));
+  assertTrue(order.every((v, i) => v > -1 && (i === 0 || v > order[i - 1])), 'порядок: полоса → Доходы → Расходы → Перерасход/Остаток');
 }
 
 // ============ §5a — TASK_067A: компактная карточка и крупные суммы без обрезки ============
@@ -160,10 +168,9 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
   assertTrue(/\.nic-summary\{[^}]*margin-top:12px\}/.test(mm) && /\.nic-dist\{margin-top:14px\}/.test(mm), 'меньше вертикальных отступов между блоками');
   assertTrue(/\.nic-card \.nic-flow\{[^}]*font-size:clamp\(32px,10vw,42px\)/.test(mm), 'крупный результат сохранён');
   const fit = fnSource('fitCardAmount') || '';
-  assertTrue(/el\.style\.fontSize='';/.test(fit) && /while\(el\.scrollWidth>el\.clientWidth\+1&&px>minPx\)/.test(fit), 'fitCardAmount: уменьшает кегль, пока сумма не поместится');
+  assertTrue(/el\.style\.fontSize='';/.test(fit) && /while\(el\.scrollWidth>el\.clientWidth&&px>minPx\)/.test(fit), 'fitCardAmount: уменьшает кегль, пока сумма не поместится');
   assertTrue(/fitCardAmount\(flowEl,22\);fitCardAmount\(\$\('#fcInc'\),13\);fitCardAmount\(\$\('#fcExp'\),13\);/.test(script), 'результат, доходы и расходы подгоняются по ширине');
   assertEqual((script.match(/function fitAmount\(/g) || []).length, 1, 'fitAmount() страницы операции не перекрыта');
-  assertTrue(/\.nic-leg-v\{margin-top:2px;font-size:14px;white-space:normal;overflow-wrap:break-word\}/.test(mm), 'значения легенды переносятся, не обрезаются');
 }
 
 // ============ §6 — TransactionList / TransactionGroup / TransactionItem ============
@@ -220,7 +227,7 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
 // ============ §9 — адаптивность: ничего не шире экрана ============
 {
   assertTrue(/\.nic-card \.nic-flow\{[^}]*white-space:nowrap;overflow:hidden;text-overflow:ellipsis/.test(mm), 'крупная сумма не выталкивает карточку');
-  assertTrue(/\.nic-dist-legend\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/.test(mm), 'легенда распределения — две ужимаемые колонки');
+  assertTrue(/\.nic-dist-cols\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(mm), 'распределение — три ужимаемые колонки в одну линию');
   assertTrue(/\.home-tx \.home-sub \.home-acc\{display:inline-block;max-width:100%/.test(mm), 'название счёта не шире строки');
 }
 

@@ -28,48 +28,48 @@
 <!-- TASK_061: ?v= у локальных скриптов = номер кэша в sw.js (finance-vNNN). HTML всегда
      получает «свой» JS: HTTP-кэш GitHub Pages (max-age=600) не смешает новый HTML со старым JS.
      Поднимается вместе с cache version при каждом релизе (tests/pwa_cache.test.js). -->
-<script src="js/core/result.js?v=202"></script>
-<script src="js/core/ids.js?v=202"></script>
-<script src="js/core/app_info.js?v=202"></script>
+<script src="js/core/result.js?v=203"></script>
+<script src="js/core/ids.js?v=203"></script>
+<script src="js/core/app_info.js?v=203"></script>
 <!-- TASK_015: подключается ДО store.js — migrate() при первом load() должен
      видеть сервис. Если файл почему-то не приехал (CDN-рассинхронизация),
      приложение стартует без нормализации метаданных, но не падает. -->
-<script src="js/services/tx_meta_service.js?v=202"></script>
+<script src="js/services/tx_meta_service.js?v=203"></script>
 <!-- TASK_023: тоже ДО store.js — migrate() нормализует settings.security при
      первом load(). Если файл не приехал, приложение стартует с прежним
      поведением блокировки (код на входе) и не падает. -->
-<script src="js/services/security_service.js?v=202"></script>
+<script src="js/services/security_service.js?v=203"></script>
 <!-- TASK_044: тоже ДО store.js — migrate() нормализует time операций при
      первом load(); тот же сервис задаёт порядок операций внутри дня. -->
-<script src="js/services/tx_time_service.js?v=202"></script>
-<script src="js/database/store.js?v=202"></script>
-<script src="js/services/currency_service.js?v=202"></script>
-<script src="js/services/account_service.js?v=202"></script>
-<script src="js/services/tx_form_service.js?v=202"></script>
-<script src="js/services/period_service.js?v=202"></script>
-<script src="js/services/place_breakdown_service.js?v=202"></script>
-<script src="js/services/finance_card_service.js?v=202"></script>
-<script src="js/services/analytics_service.js?v=202"></script>
-<script src="js/services/budget_service.js?v=202"></script>
-<script src="js/services/goal_service.js?v=202"></script>
-<script src="js/services/forecast_service.js?v=202"></script>
+<script src="js/services/tx_time_service.js?v=203"></script>
+<script src="js/database/store.js?v=203"></script>
+<script src="js/services/currency_service.js?v=203"></script>
+<script src="js/services/account_service.js?v=203"></script>
+<script src="js/services/tx_form_service.js?v=203"></script>
+<script src="js/services/period_service.js?v=203"></script>
+<script src="js/services/place_breakdown_service.js?v=203"></script>
+<script src="js/services/finance_card_service.js?v=203"></script>
+<script src="js/services/analytics_service.js?v=203"></script>
+<script src="js/services/budget_service.js?v=203"></script>
+<script src="js/services/goal_service.js?v=203"></script>
+<script src="js/services/forecast_service.js?v=203"></script>
 <!-- TASK_061: регулярные платежи — после forecast_service (использует его даты) -->
-<script src="js/services/recurring_service.js?v=202"></script>
-<script src="js/services/health_score_service.js?v=202"></script>
-<script src="js/services/xlsx_writer_service.js?v=202"></script>
-<script src="js/services/export_service.js?v=202"></script>
-<script src="js/services/backup_service.js?v=202"></script>
-<script src="js/services/csv_parser_service.js?v=202"></script>
-<script src="js/services/import_source_service.js?v=202"></script>
-<script src="js/services/import_mapping_service.js?v=202"></script>
-<script src="js/services/import_service.js?v=202"></script>
+<script src="js/services/recurring_service.js?v=203"></script>
+<script src="js/services/health_score_service.js?v=203"></script>
+<script src="js/services/xlsx_writer_service.js?v=203"></script>
+<script src="js/services/export_service.js?v=203"></script>
+<script src="js/services/backup_service.js?v=203"></script>
+<script src="js/services/csv_parser_service.js?v=203"></script>
+<script src="js/services/import_source_service.js?v=203"></script>
+<script src="js/services/import_mapping_service.js?v=203"></script>
+<script src="js/services/import_service.js?v=203"></script>
 <!-- TASK_016 -->
-<script src="js/services/category_taxonomy_service.js?v=202"></script>
-<script src="js/services/demo_data_service.js?v=202"></script>
-<script src="js/services/search_service.js?v=202"></script>
-<script src="js/services/haptics_service.js?v=202"></script>
-<script src="js/services/amount_input_service.js?v=202"></script>
-<script src="js/ui/hero_canvas.js?v=202"></script>
+<script src="js/services/category_taxonomy_service.js?v=203"></script>
+<script src="js/services/demo_data_service.js?v=203"></script>
+<script src="js/services/search_service.js?v=203"></script>
+<script src="js/services/haptics_service.js?v=203"></script>
+<script src="js/services/amount_input_service.js?v=203"></script>
+<script src="js/ui/hero_canvas.js?v=203"></script>
 <style>
   /* Alex Finance Design Tokens (Product Book Part 2/4) */
   :root, [data-theme="light"]{
@@ -177,7 +177,9 @@
     --mm-bg:#F7F9FC; --mm-card:#FFFFFF; --mm-text:#151B2B; --mm-muted:#8A94A6;
     --mm-blue:#3478F6; --mm-blue-soft:rgba(52,120,246,.10);
     --mm-income:#16B765; --mm-income-soft:rgba(22,183,101,.11);
-    --mm-expense:#EB5050; --mm-expense-soft:rgba(235,80,80,.10); --mm-expense-deep:#A82A2A;
+    --mm-expense:#EB5050; --mm-expense-soft:rgba(235,80,80,.10);
+    /* TASK_067B: цвета блока «Распределение доходов» (заданы постановкой) */
+    --mm-dist-inc:#19B86B; --mm-dist-exp:#EF5054; --mm-dist-over:#AD292D;
     --mm-line:#E9EDF3; --mm-tile:#F7F9FC; --mm-bg-blur:rgba(247,249,252,.86);
     --mm-shadow:0 1px 2px rgba(21,27,43,.04),0 8px 24px rgba(21,27,43,.05);
     --mm-fab-shadow:0 6px 18px rgba(52,120,246,.32);
@@ -272,7 +274,9 @@
     --mm-bg:#0f1115; --mm-card:#1c2029; --mm-text:#eef1f7; --mm-muted:#8f98aa;
     --mm-blue:#4c8dff; --mm-blue-soft:rgba(76,141,255,.16);
     --mm-income:#2fd27a; --mm-income-soft:rgba(47,210,122,.14);
-    --mm-expense:#ff6b6b; --mm-expense-soft:rgba(255,107,107,.14); --mm-expense-deep:#c23a3a;
+    --mm-expense:#ff6b6b; --mm-expense-soft:rgba(255,107,107,.14);
+    /* TASK_067B: на тёмной карточке те же оттенки чуть светлее — для контраста текста сумм */
+    --mm-dist-inc:#2CC97B; --mm-dist-exp:#FF6468; --mm-dist-over:#D9474C;
     --mm-line:#2a2f3a; --mm-tile:#151820; --mm-bg-blur:rgba(15,17,21,.86);
     --mm-shadow:0 1px 2px rgba(0,0,0,.30),0 8px 24px rgba(0,0,0,.22);
     --mm-fab-shadow:0 6px 18px rgba(0,0,0,.45);
@@ -2438,36 +2442,43 @@
   .nic-stat-n{font-size:12px;color:var(--mm-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* IncomeDistribution: красное — потрачено, зелёное — осталось; без доходов — нейтральная линия */
   .nic-dist{margin-top:14px}
-  .nic-dist-title{font-size:13px;font-weight:600;color:var(--mm-muted);margin-bottom:7px}
+  /* TASK_067B: заголовок слева, справа — доля расходов от доходов (для перерасхода «155,6%») */
+  .nic-dist-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px;min-width:0}
+  .nic-dist-title{font-size:13px;font-weight:600;color:var(--mm-muted);white-space:nowrap}
+  .nic-dist-share{font-size:12px;font-weight:600;color:var(--mm-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .nic-dist.is-over .nic-dist-share{color:var(--mm-dist-over)}
   .nic-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--mm-line)}
   .nic-bar-spent,.nic-bar-left,.nic-bar-over{height:100%;width:0;flex:none;transition:width .35s cubic-bezier(.22,.61,.36,1)}
-  .nic-bar-spent{background:var(--mm-expense)}
-  .nic-bar-left{background:var(--mm-income)}
-  /* TASK_067A: превышение — другой, более глубокий оттенок красного; тонкий зазор цвета карточки
-     отмечает границу «100% доходов» */
-  .nic-bar-over{background:var(--mm-expense-deep);box-shadow:inset 2px 0 0 var(--mm-card)}
-  /* без доходов сравнивать не с чем — вся полоса обычным красным расходов, без границы «100%» */
-  .nic-dist.is-noincome .nic-bar-over{box-shadow:none;background:var(--mm-expense)}
+  .nic-bar-spent{background:var(--mm-dist-exp)}
+  .nic-bar-left{background:var(--mm-dist-inc)}
+  /* перерасход — тёмно-красный; тонкий зазор цвета карточки отмечает границу «100% доходов» */
+  .nic-bar-over{background:var(--mm-dist-over);box-shadow:inset 2px 0 0 var(--mm-card)}
+  .nic-dist.is-noincome .nic-bar-over{box-shadow:none} /* без доходов вся полоса — перерасход */
   @media (prefers-reduced-motion:reduce){.nic-bar-spent,.nic-bar-left,.nic-bar-over{transition:none}}
-  /* две колонки «подпись над значением»: «Потрачено» слева, «Осталось/Перерасход» справа —
-     помещаются в одну строку на 320+ без переноса */
-  .nic-dist-legend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:8px}
-  .nic-leg{min-width:0;font-size:13px}
-  .nic-leg.left{text-align:right}
-  .nic-leg-top{display:flex;align-items:center;gap:6px;min-width:0}
-  .nic-leg.left .nic-leg-top{justify-content:flex-end}
-  .nic-leg-v{margin-top:2px;font-size:14px;white-space:normal;overflow-wrap:break-word} /* крупная сумма переносится (по пробелу у «·»), не обрезается */
-  .nic-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--mm-expense)}
-  .nic-leg.left .nic-dot{background:var(--mm-income)}
-  .nic-leg.left.over .nic-dot{background:var(--mm-expense-deep)}
-  .nic-leg.left.none .nic-dot{background:var(--mm-line)}
-  .nic-leg-l{color:var(--mm-muted);font-weight:500;white-space:nowrap}
-  .nic-leg-v{color:var(--mm-text);font-weight:700;font-variant-numeric:tabular-nums}
-  .nic-leg.left.over .nic-leg-v{color:var(--mm-expense-deep)}
-  /* нет ни доходов, ни расходов — вместо легенды одна спокойная строка */
-  .nic-dist-note{display:none;margin-top:8px;font-size:13px;color:var(--mm-muted)}
-  .nic-dist.is-empty .nic-dist-legend{display:none}
-  .nic-dist.is-empty .nic-dist-note{display:block}
+  /* TASK_067B: три равные колонки в одну линию — Доходы · Расходы · Перерасход/Остаток.
+     Выравнивание по краям полосы (слева / по центру / справа); суммы не переносятся —
+     кегль подбирает fitCardAmount() по ширине колонки. */
+  .nic-dist-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+  .nic-col{min-width:0}
+  .nic-col.exp{text-align:center}
+  .nic-col.rest{text-align:right}
+  .nic-col-top{display:flex;align-items:center;gap:5px;min-width:0}
+  .nic-col.exp .nic-col-top{justify-content:center}
+  .nic-col.rest .nic-col-top{justify-content:flex-end}
+  .nic-col-l{font-size:12px;font-weight:500;color:var(--mm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nic-col-v{margin-top:3px;font-size:17px;font-weight:700;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .nic-dot{flex:none;width:8px;height:8px;border-radius:50%}
+  .nic-col.inc .nic-dot{background:var(--mm-dist-inc)}
+  .nic-col.inc .nic-col-v{color:var(--mm-dist-inc)}
+  .nic-col.exp .nic-dot{background:var(--mm-dist-exp)}
+  .nic-col.exp .nic-col-v{color:var(--mm-dist-exp)}
+  .nic-col.rest .nic-dot{background:var(--mm-dist-inc)}
+  .nic-col.rest .nic-col-v{color:var(--mm-dist-inc)}
+  .nic-col.rest.over .nic-dot{background:var(--mm-dist-over)}
+  .nic-col.rest.over .nic-col-v{color:var(--mm-dist-over)}
+  /* нет ни доходов, ни расходов — колонки остаются (структура не прыгает), суммы приглушены */
+  .nic-dist.is-empty .nic-col-v{color:var(--mm-muted)}
+  .nic-dist.is-empty .nic-dot{background:var(--mm-line)}
 
   /* --- TransactionList / TransactionGroup --- */
   #scrRecords .dayhead{padding:16px 2px 8px}
@@ -2623,17 +2634,18 @@
         </div>
       </div>
       <div class="nic-dist" id="fcDist">
-        <div class="nic-dist-title">Распределение доходов</div>
-        <div class="nic-bar" id="fcDistBar" role="img" aria-label="Нет доходов за период">
+        <div class="nic-dist-head"><span class="nic-dist-title">Распределение доходов</span><span class="nic-dist-share" id="fcDistShare"></span></div>
+        <div class="nic-bar" id="fcDistBar" role="img" aria-label="Нет доходов и расходов за период">
           <div class="nic-bar-spent" id="fcDistSpent" aria-hidden="true"></div>
           <div class="nic-bar-left" id="fcDistLeft" aria-hidden="true"></div>
           <div class="nic-bar-over" id="fcDistOver" aria-hidden="true"></div>
         </div>
-        <div class="nic-dist-legend">
-          <div class="nic-leg spent"><div class="nic-leg-top"><span class="nic-dot" aria-hidden="true"></span><span class="nic-leg-l" id="fcDistSpentLbl">Потрачено</span></div><div class="nic-leg-v" id="fcDistSpentTxt">—</div></div>
-          <div class="nic-leg left" id="fcDistLeftRow"><div class="nic-leg-top"><span class="nic-dot" aria-hidden="true"></span><span class="nic-leg-l" id="fcDistLeftLbl">Осталось</span></div><div class="nic-leg-v" id="fcDistLeftTxt">—</div></div>
+        <!-- TASK_067B: три показателя в одну линию под полосой -->
+        <div class="nic-dist-cols">
+          <div class="nic-col inc"><div class="nic-col-top"><span class="nic-dot" aria-hidden="true"></span><span class="nic-col-l">Доходы</span></div><div class="nic-col-v" id="fcDistIncTxt">—</div></div>
+          <div class="nic-col exp"><div class="nic-col-top"><span class="nic-dot" aria-hidden="true"></span><span class="nic-col-l">Расходы</span></div><div class="nic-col-v" id="fcDistExpTxt">—</div></div>
+          <div class="nic-col rest" id="fcDistRestCol"><div class="nic-col-top"><span class="nic-dot" aria-hidden="true"></span><span class="nic-col-l" id="fcDistRestLbl">Остаток</span></div><div class="nic-col-v" id="fcDistRestTxt">—</div></div>
         </div>
-        <div class="nic-dist-note" id="fcDistNote">Нет доходов и расходов за период</div>
       </div>
     </section>
 
@@ -4286,12 +4298,14 @@ function renderFinanceCard(){
   // (FC.distribution — производная, без своей агрегации). Без доходов процентов нет вовсе.
   renderIncomeDistribution(FC.distribution(totals));
   fitCardAmount(flowEl,22);fitCardAmount($('#fcInc'),13);fitCardAmount($('#fcExp'),13);
+  ['#fcDistIncTxt','#fcDistExpTxt','#fcDistRestTxt'].forEach(k=>fitCardAmount($(k),10));
 }
-// TASK_067 / TASK_067A: IncomeDistribution в NetIncomeCard. Ширины сегментов — d.spentPct /
-// d.leftPct / d.overPct (FC.distribution). Подписи — проценты и суммы (num() маскирует суммы
-// при скрытии). Состояния (класс на #fcDist): is-empty — нет доходов и расходов, одна строка
-// вместо легенды; is-noincome — расходы без доходов, процентов нет; is-over — перерасход:
-// фактический процент расходов от доходов с одной десятичной («155,6%») и сумма перерасхода.
+// TASK_067 / 067A / 067B: IncomeDistribution в NetIncomeCard. Ширины сегментов — d.spentPct /
+// d.leftPct / d.overPct (FC.distribution). Под полосой — три колонки: Доходы · Расходы ·
+// Перерасход/Остаток (num() маскирует суммы при скрытии); справа от заголовка — доля расходов
+// от доходов. Состояния (класс на #fcDist): is-empty — нет доходов и расходов (нули приглушены);
+// is-noincome — расходы без доходов, процентов нет, всё — перерасход; is-over — перерасход:
+// «155,6% от доходов» и сумма перерасхода.
 // TASK_067A: крупные суммы карточки не обрезаются многоточием — кегль уменьшается по 1px,
 // пока текст не поместится в свою ячейку (не ниже minPx). Сначала сбрасываем inline-размер,
 // чтобы при смене периода сумма снова стала крупной, если помещается.
@@ -4300,7 +4314,8 @@ function fitCardAmount(el,minPx){
   el.style.fontSize='';
   if(!el.clientWidth)return;
   let px=parseFloat(getComputedStyle(el).fontSize)||16;
-  while(el.scrollWidth>el.clientWidth+1&&px>minPx){px-=1;el.style.fontSize=px+'px';}
+  // строго: даже 1px переполнения уже обрезается многоточием (TASK_067B)
+  while(el.scrollWidth>el.clientWidth&&px>minPx){px-=1;el.style.fontSize=px+'px';}
 }
 function fmtSharePct(x){return x.toLocaleString('ru-RU',{maximumFractionDigits:1})+'%';}
 function renderIncomeDistribution(d){
@@ -4308,37 +4323,35 @@ function renderIncomeDistribution(d){
   $('#fcDistSpent').style.width=d.spentPct+'%';
   $('#fcDistLeft').style.width=d.leftPct+'%';
   $('#fcDistOver').style.width=d.overPct+'%';
-  const box=$('#fcDist'), spentLbl=$('#fcDistSpentLbl'), spentTxt=$('#fcDistSpentTxt');
-  const leftRow=$('#fcDistLeftRow'), leftLbl=$('#fcDistLeftLbl'), leftTxt=$('#fcDistLeftTxt');
+  const box=$('#fcDist'), share=$('#fcDistShare'), restCol=$('#fcDistRestCol');
+  // TASK_067B: три колонки. Третья — «Перерасход» (расходы − доходы) либо «Остаток»
+  // (доходы − расходы, в т. ч. €0 при равенстве). Значения — из FC.distribution().
+  const over=d.over>0;
+  $('#fcDistIncTxt').textContent=num(d.income);
+  $('#fcDistExpTxt').textContent=num(d.spent);
+  $('#fcDistRestLbl').textContent=over?'Перерасход':'Остаток';
+  $('#fcDistRestTxt').textContent=num(over?d.over:d.left);
+  restCol.className='nic-col rest'+(over?' over':'');
   if(!d.hasData){
-    box.className='nic-dist is-empty';
-    spentLbl.textContent='Потрачено';spentTxt.textContent='—';
-    leftLbl.textContent='Осталось';leftTxt.textContent='—';leftRow.className='nic-leg left none';
+    box.className='nic-dist is-empty';share.textContent='нет операций';
     bar.setAttribute('aria-label','Нет доходов и расходов за период');
     return;
   }
-  if(!d.hasIncome){
-    box.className='nic-dist is-noincome';
-    spentLbl.textContent='Расходы';spentTxt.textContent=num(d.spent);
-    leftLbl.textContent='Доходов нет';leftTxt.textContent='';leftRow.className='nic-leg left none';
-    bar.setAttribute('aria-label','Нет доходов за период, расходы '+num(d.spent));
+  if(!d.hasIncome){ // процент от нуля не считается: все расходы — перерасход
+    box.className='nic-dist is-noincome';share.textContent='доходов нет';
+    bar.setAttribute('aria-label','Нет доходов за период: расходы '+num(d.spent)+' — весь перерасход');
     return;
   }
-  if(d.isOver){
-    box.className='nic-dist is-over';
-    spentLbl.textContent='Расходы от доходов';
-    spentTxt.textContent=fmtSharePct(d.sharePct)+' · '+num(d.spent);
-    leftLbl.textContent='Перерасход';leftTxt.textContent=num(d.over);leftRow.className='nic-leg left over';
-    bar.setAttribute('aria-label',`Расходы ${fmtSharePct(d.sharePct)} от доходов, перерасход ${num(d.over)}`);
+  if(d.isOver){ // 155,6% — расходы от доходов; ширины сегментов — доходы/расходы и перерасход/расходы
+    box.className='nic-dist is-over';share.textContent=fmtSharePct(d.sharePct)+' от доходов';
+    bar.setAttribute('aria-label',`Расходы ${fmtSharePct(d.sharePct)} от доходов: доходы покрывают ${fmtSharePct(d.spentPct)} расходов, перерасход ${num(d.over)}`);
     return;
   }
   box.className='nic-dist';
   // доля меньше 0,5% не показывается как «0%» при ненулевой сумме: «<1%» / «>99%»
-  const tiny=d.spent>0&&d.spentLabelPct===0, full=d.left>0&&d.leftLabelPct===0;
-  const sp=tiny?'<1%':full?'>99%':d.spentLabelPct+'%', lp=tiny?'>99%':full?'<1%':d.leftLabelPct+'%';
-  spentLbl.textContent='Потрачено';spentTxt.textContent=sp+' · '+num(d.spent);
-  leftLbl.textContent='Осталось';leftTxt.textContent=lp+' · '+num(d.left);leftRow.className='nic-leg left';
-  bar.setAttribute('aria-label',`Потрачено ${d.spentLabelPct}% доходов, осталось ${d.leftLabelPct}%`);
+  const sp=d.spent>0&&d.spentLabelPct===0?'<1%':d.left>0&&d.leftLabelPct===0?'>99%':d.spentLabelPct+'%';
+  share.textContent=sp+' от доходов';
+  bar.setAttribute('aria-label',`Потрачено ${sp} доходов, остаток ${num(d.left)}`);
 }
 function capPoints(range){
   // конец графика = позже из (сегодня, последняя операция) — чтобы пузырёк совпадал с капиталом

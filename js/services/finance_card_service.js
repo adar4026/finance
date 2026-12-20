@@ -81,13 +81,14 @@ AF.Services.FinanceCard = {
   //  - spentLabelPct — целый процент для обычного случая, leftLabelPct = 100 − spentLabelPct
   //    (без независимого округления: нет 99% + 2%).
   //  - left — остаток (≥ 0), over — перерасход (≥ 0); ровно одно из них может быть > 0.
+  //  - income / spent — суммы доходов и расходов периода (TASK_067B: колонки «Доходы» и «Расходы»).
   distribution(totals) {
     const income = totals && totals.income > 0 ? totals.income : 0;
     const expense = totals && totals.expense > 0 ? totals.expense : 0;
     if (income <= 0) {
       return { hasData: expense > 0, hasIncome: false, isOver: expense > 0, sharePct: null,
         spentPct: 0, leftPct: 0, overPct: expense > 0 ? 100 : 0, spentLabelPct: null, leftLabelPct: null,
-        spent: expense, left: 0, over: expense };
+        income, spent: expense, left: 0, over: expense };
     }
     const share = (expense / income) * 100;
     if (expense > income) {
@@ -95,12 +96,12 @@ AF.Services.FinanceCard = {
       return { hasData: true, hasIncome: true, isOver: true, sharePct: share,
         spentPct, leftPct: 0, overPct: 100 - spentPct,
         spentLabelPct: Math.round(share), leftLabelPct: 0,
-        spent: expense, left: 0, over: expense - income };
+        income, spent: expense, left: 0, over: expense - income };
     }
     const spentLabelPct = Math.round(share);
     return { hasData: true, hasIncome: true, isOver: false, sharePct: share,
       spentPct: share, leftPct: 100 - share, overPct: 0,
       spentLabelPct, leftLabelPct: Math.max(0, 100 - spentLabelPct),
-      spent: expense, left: income - expense, over: 0 };
+      income, spent: expense, left: income - expense, over: 0 };
   },
 };
