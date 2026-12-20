@@ -998,10 +998,11 @@
     с плиток Доходы/Расходы, ниже «Распределение доходов»; заголовок «Финансовый
     результат», крупный итог и формула убраны. Тесты `3836 passed, 0 failed`. См.
     [`docs/tasks/TASK_067C_HOME_SUMMARY_STRUCTURE.md`](tasks/TASK_067C_HOME_SUMMARY_STRUCTURE.md).
-67. **TASK_068_HOME_CARD_SEPARATION** — `IN PROGRESS`, релиз **v2.6.4** / `finance-v205`.
-    Главная: светло-голубой фон `#EAF1FB`, белые карточки (финансовая и операций) с тонкой
+67. **TASK_068_HOME_CARD_SEPARATION** — `IN PROGRESS`, релизы **v2.6.4** / `finance-v205` и
+    **v2.6.5** / `finance-v206`. v2.6.5: Главная на общей голубой сцене, как Аналитика/Записи/
+    Счета. v2.6.4: фон `#EAF1FB`, белые карточки (финансовая и операций) с тонкой
     границей `#E8ECF3` и мягкой тенью `0 4px 18px rgba(25,40,70,0.045)`; плитки, радиусы и
-    размеры прежние. Тесты `3842 passed, 0 failed`. См.
+    размеры прежние. Тесты `3844 passed, 0 failed`. См.
     [`docs/tasks/TASK_068_HOME_CARD_SEPARATION.md`](tasks/TASK_068_HOME_CARD_SEPARATION.md).
 
 ## Пояснения

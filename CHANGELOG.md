@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.6.5] — 2026-12-20
+
+### Changed
+
+- **Home uses the same blue scene as Analytics, Records and Accounts** (`TASK_068`). The
+  solid Home background is gone; the animated blue scene shows behind Home as on the other
+  screens. The finance card, transaction cards, search, analytics button and period switcher
+  stay white (cards keep their thin border and soft shadow). The header is transparent over
+  the scene and frosted when scrolling; the sticky «Записи» header turns frosted once it
+  sticks, so the «+» button never sits over transactions. The top system area on Home is
+  now the same blue as on the other screens.
+
 ## [2.6.4] — 2026-12-20
 
 ### Changed
