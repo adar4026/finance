@@ -989,7 +989,7 @@
     Опубликовано (`f714695`, `6450f2f`), production проверен. Требует проверки на iPhone. См.
     [`docs/tasks/TASK_067A_HOME_UI_POLISH.md`](tasks/TASK_067A_HOME_UI_POLISH.md).
 65. **TASK_067B_INCOME_DISTRIBUTION_THREE_COLUMNS** — `IN PROGRESS`, релиз **v2.6.2** /
-    `finance-v203` (подготовлен, не опубликован). Блок «Распределение доходов»: три
+    `finance-v203`, опубликован (`6f9f1aa`, `74cd8e8`), production проверен. Блок «Распределение доходов»: три
     показателя в одну линию — Доходы · Расходы · Перерасход/Остаток, цвета `#19B86B /
     #EF5054 / #AD292D`, полоса перерасхода 64,3% + 35,7%. Тесты `3840 passed, 0 failed`. См.
     [`docs/tasks/TASK_067B_INCOME_DISTRIBUTION_THREE_COLUMNS.md`](tasks/TASK_067B_INCOME_DISTRIBUTION_THREE_COLUMNS.md).
