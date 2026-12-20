@@ -9,6 +9,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.6.1] — 2026-12-20
+
+### Fixed
+
+- **Income distribution shows overspending** (`TASK_067A`). When expenses exceed income the
+  bar no longer turns solid red: the first segment is the full income (100%), the excess is a
+  separate segment in a deeper red, and the legend shows the actual share of expenses in
+  income with one decimal (e.g. «155,6%») and the overspent amount. A period with no income
+  shows the expenses without any percentage; a period with no income and no expenses shows a
+  single line instead of the legend. Shares under 0.5% read «<1%» instead of «0%».
+- **Add button no longer covers transactions.** The round blue «+» moved from floating over
+  the list to the right of the «Записи» heading; the heading sticks under the top bar while
+  scrolling, so the button is always reachable and never sits on top of a row.
+- **Large amounts stay readable.** The result, income and expense figures shrink to fit their
+  space instead of being cut off with an ellipsis; legend values wrap.
+
+### Changed
+
+- The net income card is slightly more compact vertically; the large result and the
+  separate income and expense tiles are unchanged.
+
 ## [2.6.0] — 2026-12-20
 
 ### Changed
