@@ -1,6 +1,6 @@
 # TASK_067 — Редизайн Главной: Modern Minimalism
 
-**Статус:** IN PROGRESS
+**Статус:** IN PROGRESS — релиз **v2.6.0** (`finance-v201`) опубликован 2026-12-20; ждёт проверки на iPhone.
 
 ## Цель
 
@@ -96,8 +96,7 @@ LexMoney (см. [`PROJECT_BASELINE.md`](../PROJECT_BASELINE.md)) — **чист�
 ## Фактический результат
 
 Статус остаётся `IN PROGRESS`: реализация и проверки выполнены, релиз `v2.6.0` /
-`finance-v201` подготовлен локально, но **не опубликован** (публикация = push в `main`,
-GitHub Pages) и не проверен на физическом iPhone.
+`finance-v201` опубликован (см. ниже), но не проверен на физическом iPhone.
 
 ### Что реализовано
 
@@ -181,4 +180,25 @@ GitHub Pages) и не проверен на физическом iPhone.
 
 ### Коммиты и публикация
 
-Не выполнялись — ожидают подтверждения пользователя.
+- `a0f162c` — `feat(TASK_067): редизайн Главной Modern Minimalism, релиз v2.6.0`
+- `c715788` — `docs(TASK_067): TASK-файл, релиз v2.6.0 в CHANGELOG, статус и roadmap`
+- Опубликовано 2026-12-20 по подтверждению пользователя: push `febce98..c715788` в
+  `origin/main`, GitHub Pages — `built` для `c715788`.
+
+### Проверка production (https://adar4026.github.io/finance/)
+
+- `sw.js` отдаёт `CACHE = 'finance-v201'`; `app_info.js` — `2.6.0` / `2026-12-20`;
+  `index.html` — 32 скрипта с `?v=201`, разметка `.nic-card#finCard` и `.fab-add#addBtn`;
+  `finance_card_service.js` содержит `distribution()`.
+- В браузере: Главная в новом оформлении, `meta theme-color` = `#F7F9FC`, «＋» видна, footer
+  шторки — «LexMoney · v2.6.0» / «Обновлено: декабрь 2026».
+- Сразу после деплоя `export_service.js?v=201` один раз ответил 503 (раскатка CDN; файл не
+  менялся) — повторные запросы `200`, после перезагрузки сервис загружен.
+- **Service Worker на production в этой проверке не подтверждён:** встроенный браузер
+  среды не регистрирует service worker ни для одного внешнего сайта (та же ошибка «unknown
+  error when fetching the script» на squoosh.app), хотя `sw.js` отдаётся с `200`.
+  Тот же `sw.js` локально регистрируется, и в Cache Storage остаётся только `finance-v201`.
+  Активацию нового кэша в установленной PWA нужно подтвердить на iPhone.
+
+Статус остаётся `IN PROGRESS` до проверки на физическом iPhone (safe-area сверху и снизу,
+системная область в standalone-PWA, обновление service worker).
