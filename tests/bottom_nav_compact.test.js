@@ -307,7 +307,7 @@ function makeEnv(opts) {
   const scrollListeners = script.match(/addEventListener\('scroll'/g) || [];
   assertEqual(scrollListeners.length, 2, '8. в приложении два scroll-слушателя: #scrollArea и visualViewport (как до TASK_063)');
   assertTrue(!/addEventListener\('scroll'/.test(code), '8. navCompact не вешает свой scroll-слушатель');
-  assertTrue(/const sync=\(\)=>\{tb\.classList\.toggle\('scrolled',\(sa\.scrollTop\|\|0\)>4\);navCompact\.onScroll\(sa\);\}/.test(script),
+  assertTrue(/const sync=\(\)=>\{tb\.classList\.toggle\('scrolled',\(sa\.scrollTop\|\|0\)>4\);navCompact\.onScroll\(sa\);/.test(script),
     '8. compact ведёт существующий обработчик #scrollArea');
   assertTrue(/sa\.addEventListener\('scroll',sync,\{passive:true\}\)/.test(script), '8. обработчик passive');
 }

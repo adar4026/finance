@@ -34,8 +34,7 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
 
 // ============ §1 — палитра из постановки и её область действия ============
 {
-  const want = { '--mm-bg': '#EAF1FB', // TASK_068: светло-голубой фон (было #F7F9FC)
-    '--mm-card': '#FFFFFF', '--mm-text': '#151B2B', '--mm-muted': '#8A94A6',
+  const want = { '--mm-card': '#FFFFFF', '--mm-text': '#151B2B', '--mm-muted': '#8A94A6',
     '--mm-blue': '#3478F6', '--mm-income': '#16B765', '--mm-expense': '#EB5050', '--mm-line': '#E9EDF3' };
   Object.entries(want).forEach(([t, v]) =>
     assertTrue(new RegExp(`${t}:${v}[;\\s]`).test(light), `светлая тема: ${t} = ${v}`));
@@ -47,7 +46,7 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
   // TASK_068: деликатное отделение карточек от фона
   assertEqual(shadow.trim(), '0 4px 18px rgba(25,40,70,.045)', 'светлая тема: тень карточек 0 4px 18px rgba(25,40,70,0.045)');
   assertTrue(/--mm-card-border:#E8ECF3;/.test(light) && /--mm-card-border:#[0-9A-Fa-f]{6};/.test(dark), 'граница карточек #E8ECF3 (и своя в тёмной теме)');
-  assertTrue(/--mm-bg-blur:rgba\(234,241,251,\.86\);/.test(light), 'матовая шапка — в цвет нового фона');
+  assertTrue(!/--mm-bg[:-]/.test(html), 'TASK_068: собственного сплошного фона Главной (--mm-bg / --mm-bg-blur) больше нет');
   assertTrue(/--mm-tile:#F7F9FC;/.test(light), 'плитки Доходы/Расходы остаются светло-серыми');
   assertTrue(/--mm-card:#FFFFFF;/.test(light), 'карточки остаются белыми на голубом фоне');
   assertTrue(/\.nic-card\{background:var\(--mm-card\);border:1px solid var\(--mm-card-border\);border-radius:var\(--mm-radius\);box-shadow:var\(--mm-shadow\);/.test(mm),
@@ -60,15 +59,16 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
   assertTrue(/font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif/.test(css), 'системный шрифт SF Pro / Inter');
 }
 
-// ============ §2 — голубой градиент убран только с Главной ============
+// ============ §2 — TASK_068: фон Главной — общая голубая сцена, как у Аналитики/Записей/Счетов ============
 {
-  assertTrue(/\.app:has\(#scrRecords\.active\) \.finance-ambient\{display:none\}/.test(mm), 'сцена .finance-ambient на Главной не рисуется');
-  assertTrue(/\.app:has\(\.immersive\.active\) \.finance-ambient\{display:block\}/.test(css), 'на остальных immersive-экранах сцена осталась');
-  assertTrue(/\.app:has\(#scrRecords\.active\)\{[^}]*background:var\(--mm-bg\)\}/.test(mm), 'фон Главной — --mm-bg (#EAF1FB, TASK_068)');
-  assertTrue(/html:has\(#scrRecords\.active\):not\(:has\(\.overlay\.show\)\)\{background:var\(--mm-bg\)\}/.test(mm),
-    'системная область сверху на Главной — цвет фона Главной (корневой html, TASK_066)');
+  assertTrue(!/\.app:has\(#scrRecords\.active\) \.finance-ambient\{display:none\}/.test(mm), 'сцена .finance-ambient на Главной больше не скрыта');
+  assertTrue(/\.app:has\(\.immersive\.active\) \.finance-ambient\{display:block\}/.test(css), 'сцена рисуется на всех immersive-экранах, включая Главную');
+  assertTrue(/<div class="screen immersive active" id="scrRecords">/.test(html), 'Главная — immersive-экран');
+  assertTrue(!/\.app:has\(#scrRecords\.active\)\{[^}]*background:/.test(mm), 'у .app на Главной нет собственного сплошного фона');
+  assertTrue(!/html:has\(#scrRecords\.active\)/.test(mm) && !/body:has\(#scrRecords\.active\)/.test(mm),
+    'системная область и body на Главной — общие правила TASK_066, как на остальных immersive-экранах');
   const sync = fnSource('syncStatusBarColor') || '';
-  assertTrue(/'--mm-bg':'--status-bar'/.test(sync), 'meta theme-color: на Главной --mm-bg, иначе прежний --status-bar');
+  assertTrue(/getPropertyValue\('--status-bar'\)/.test(sync) && !/scrRecords/.test(sync), 'meta theme-color: --status-bar на всех экранах');
   assertTrue(/navCompact\.expand\(\);[^\n]*\n\s*syncStatusBarColor\(\);/.test(script), 'theme-color пересчитывается при смене экрана');
 }
 
@@ -78,7 +78,8 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
     assertEqual((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1, `шапка: #${id} сохранён`));
   assertTrue(/\$\('#searchTop'\)\.onclick=openSearch;/.test(script) && /\$\('#anaTop'\)\.onclick=\(\)=>showScreen\('scrCharts'\);/.test(script),
     'поиск и переход в аналитику — прежние обработчики');
-  assertTrue(/\.app:has\(#scrRecords\.active\) \.topbar\{background:var\(--mm-bg\)/.test(mm), 'шапка на светлом фоне');
+  assertTrue(!/\.app:has\(#scrRecords\.active\) \.topbar\{background/.test(mm), 'шапка как на остальных immersive-экранах: прозрачна над сценой, стекло при прокрутке');
+  assertTrue(/\.app:has\(#scrRecords\.active\) \.hdr-search\{[^}]*background:var\(--mm-card\)/.test(mm) && /\.app:has\(#scrRecords\.active\) \.periods\{background:var\(--mm-card\)/.test(mm), 'поиск и сегмент периода остаются белыми');
   assertTrue(/\.app:has\(#scrRecords\.active\) \.hdr-search\{[^}]*background:var\(--mm-card\)/.test(mm), 'поиск — белая капсула');
   const modes = [...html.matchAll(/<button data-p="(\w+)"/g)].map(m => m[1]);
   ['day', 'week', 'year', 'custom'].forEach(p => assertTrue(modes.includes(p), `режим периода ${p} сохранён`));
@@ -217,7 +218,9 @@ const home = html.slice(html.indexOf('id="scrRecords"'), html.indexOf('<!-- Scre
     'круглая «+» справа от заголовка «Записи», тот же #addBtn');
   assertTrue(!/fab-add/.test(html), 'плавающей кнопки поверх списка нет');
   const head = (mm.match(/#scrRecords \.home-list-head\.rec-head\{([^}]*)\}/) || [])[1] || '';
-  assertTrue(/position:sticky;top:-1px;z-index:5/.test(head) && /background:var\(--mm-bg\)/.test(head), 'заголовок прилипает и закрывает строки под собой');
+  assertTrue(/position:sticky;top:-1px;z-index:5/.test(head) && /background:transparent/.test(head), 'заголовок прилипает; в покое прозрачен над сценой');
+  assertTrue(/#scrRecords \.home-list-head\.rec-head\.stuck\{background:var\(--bg-blur\)/.test(mm), 'прилипший заголовок (.stuck) — стекло, закрывает строки под собой');
+  assertTrue(/rh\.classList\.toggle\('stuck',/.test(script), '.stuck ставит существующий обработчик прокрутки #scrollArea');
   const btn = (mm.match(/\.rec-add\{([^}]*)\}/) || [])[1] || '';
   assertTrue(/width:44px;height:44px;border-radius:50%/.test(btn), 'круглая 44×44 (область нажатия)');
   assertTrue(/color:#fff;background:var\(--mm-blue\)/.test(btn), 'синяя с белым значком');

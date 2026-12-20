@@ -28,48 +28,48 @@
 <!-- TASK_061: ?v= у локальных скриптов = номер кэша в sw.js (finance-vNNN). HTML всегда
      получает «свой» JS: HTTP-кэш GitHub Pages (max-age=600) не смешает новый HTML со старым JS.
      Поднимается вместе с cache version при каждом релизе (tests/pwa_cache.test.js). -->
-<script src="js/core/result.js?v=205"></script>
-<script src="js/core/ids.js?v=205"></script>
-<script src="js/core/app_info.js?v=205"></script>
+<script src="js/core/result.js?v=206"></script>
+<script src="js/core/ids.js?v=206"></script>
+<script src="js/core/app_info.js?v=206"></script>
 <!-- TASK_015: подключается ДО store.js — migrate() при первом load() должен
      видеть сервис. Если файл почему-то не приехал (CDN-рассинхронизация),
      приложение стартует без нормализации метаданных, но не падает. -->
-<script src="js/services/tx_meta_service.js?v=205"></script>
+<script src="js/services/tx_meta_service.js?v=206"></script>
 <!-- TASK_023: тоже ДО store.js — migrate() нормализует settings.security при
      первом load(). Если файл не приехал, приложение стартует с прежним
      поведением блокировки (код на входе) и не падает. -->
-<script src="js/services/security_service.js?v=205"></script>
+<script src="js/services/security_service.js?v=206"></script>
 <!-- TASK_044: тоже ДО store.js — migrate() нормализует time операций при
      первом load(); тот же сервис задаёт порядок операций внутри дня. -->
-<script src="js/services/tx_time_service.js?v=205"></script>
-<script src="js/database/store.js?v=205"></script>
-<script src="js/services/currency_service.js?v=205"></script>
-<script src="js/services/account_service.js?v=205"></script>
-<script src="js/services/tx_form_service.js?v=205"></script>
-<script src="js/services/period_service.js?v=205"></script>
-<script src="js/services/place_breakdown_service.js?v=205"></script>
-<script src="js/services/finance_card_service.js?v=205"></script>
-<script src="js/services/analytics_service.js?v=205"></script>
-<script src="js/services/budget_service.js?v=205"></script>
-<script src="js/services/goal_service.js?v=205"></script>
-<script src="js/services/forecast_service.js?v=205"></script>
+<script src="js/services/tx_time_service.js?v=206"></script>
+<script src="js/database/store.js?v=206"></script>
+<script src="js/services/currency_service.js?v=206"></script>
+<script src="js/services/account_service.js?v=206"></script>
+<script src="js/services/tx_form_service.js?v=206"></script>
+<script src="js/services/period_service.js?v=206"></script>
+<script src="js/services/place_breakdown_service.js?v=206"></script>
+<script src="js/services/finance_card_service.js?v=206"></script>
+<script src="js/services/analytics_service.js?v=206"></script>
+<script src="js/services/budget_service.js?v=206"></script>
+<script src="js/services/goal_service.js?v=206"></script>
+<script src="js/services/forecast_service.js?v=206"></script>
 <!-- TASK_061: регулярные платежи — после forecast_service (использует его даты) -->
-<script src="js/services/recurring_service.js?v=205"></script>
-<script src="js/services/health_score_service.js?v=205"></script>
-<script src="js/services/xlsx_writer_service.js?v=205"></script>
-<script src="js/services/export_service.js?v=205"></script>
-<script src="js/services/backup_service.js?v=205"></script>
-<script src="js/services/csv_parser_service.js?v=205"></script>
-<script src="js/services/import_source_service.js?v=205"></script>
-<script src="js/services/import_mapping_service.js?v=205"></script>
-<script src="js/services/import_service.js?v=205"></script>
+<script src="js/services/recurring_service.js?v=206"></script>
+<script src="js/services/health_score_service.js?v=206"></script>
+<script src="js/services/xlsx_writer_service.js?v=206"></script>
+<script src="js/services/export_service.js?v=206"></script>
+<script src="js/services/backup_service.js?v=206"></script>
+<script src="js/services/csv_parser_service.js?v=206"></script>
+<script src="js/services/import_source_service.js?v=206"></script>
+<script src="js/services/import_mapping_service.js?v=206"></script>
+<script src="js/services/import_service.js?v=206"></script>
 <!-- TASK_016 -->
-<script src="js/services/category_taxonomy_service.js?v=205"></script>
-<script src="js/services/demo_data_service.js?v=205"></script>
-<script src="js/services/search_service.js?v=205"></script>
-<script src="js/services/haptics_service.js?v=205"></script>
-<script src="js/services/amount_input_service.js?v=205"></script>
-<script src="js/ui/hero_canvas.js?v=205"></script>
+<script src="js/services/category_taxonomy_service.js?v=206"></script>
+<script src="js/services/demo_data_service.js?v=206"></script>
+<script src="js/services/search_service.js?v=206"></script>
+<script src="js/services/haptics_service.js?v=206"></script>
+<script src="js/services/amount_input_service.js?v=206"></script>
+<script src="js/ui/hero_canvas.js?v=206"></script>
 <style>
   /* Alex Finance Design Tokens (Product Book Part 2/4) */
   :root, [data-theme="light"]{
@@ -174,13 +174,13 @@
     /* TASK_067: Modern Minimalism — палитра Главной (и нижней навигации). Отдельные токены
        --mm-*: на Главной они переопределяют --text/--muted/--income/... только внутри .app,
        пока активен #scrRecords; остальные экраны и шторки палитру не меняют. */
-    --mm-bg:#EAF1FB; --mm-card:#FFFFFF; --mm-text:#151B2B; --mm-muted:#8A94A6;
+    --mm-card:#FFFFFF; --mm-text:#151B2B; --mm-muted:#8A94A6;
     --mm-blue:#3478F6; --mm-blue-soft:rgba(52,120,246,.10);
     --mm-income:#16B765; --mm-income-soft:rgba(22,183,101,.11);
     --mm-expense:#EB5050; --mm-expense-soft:rgba(235,80,80,.10);
     /* TASK_067B: цвета блока «Распределение доходов» (заданы постановкой) */
     --mm-dist-inc:#19B86B; --mm-dist-exp:#EF5054; --mm-dist-over:#AD292D;
-    --mm-line:#E9EDF3; --mm-tile:#F7F9FC; --mm-bg-blur:rgba(234,241,251,.86);
+    --mm-line:#E9EDF3; --mm-tile:#F7F9FC;
     /* TASK_068: белые карточки отделяются от фона тонкой границей и очень мягкой тенью */
     --mm-card-border:#E8ECF3;
     --mm-shadow:0 4px 18px rgba(25,40,70,.045);
@@ -273,13 +273,13 @@
     /* TASK_065: тем же замером для тёмной темы — среднее #1e325b (было #0f1115) */
     --status-bar:#1e325b;
     /* TASK_067: Modern Minimalism в тёмной теме — та же структура, приглушённые тона */
-    --mm-bg:#0f1115; --mm-card:#1c2029; --mm-text:#eef1f7; --mm-muted:#8f98aa;
+    --mm-card:#1c2029; --mm-text:#eef1f7; --mm-muted:#8f98aa;
     --mm-blue:#4c8dff; --mm-blue-soft:rgba(76,141,255,.16);
     --mm-income:#2fd27a; --mm-income-soft:rgba(47,210,122,.14);
     --mm-expense:#ff6b6b; --mm-expense-soft:rgba(255,107,107,.14);
     /* TASK_067B: на тёмной карточке те же оттенки чуть светлее — для контраста текста сумм */
     --mm-dist-inc:#2CC97B; --mm-dist-exp:#FF6468; --mm-dist-over:#D9474C;
-    --mm-line:#2a2f3a; --mm-tile:#151820; --mm-bg-blur:rgba(15,17,21,.86);
+    --mm-line:#2a2f3a; --mm-tile:#151820;
     --mm-card-border:#262B36; /* TASK_068: чуть светлее карточки #1c2029 */
     --mm-shadow:0 1px 2px rgba(0,0,0,.30),0 8px 24px rgba(0,0,0,.22);
     --mm-fab-shadow:0 6px 18px rgba(0,0,0,.45);
@@ -2366,7 +2366,8 @@
 
   /* ===================================================================================
      TASK_067: Главная — Modern Minimalism.
-     Принцип: светло-голубой фон #EAF1FB (TASK_068; был #F7F9FC) без голубой сцены, белые карточки с мягкой тенью, синий
+     Принцип: TASK_068 — фон Главной та же голубая сцена .finance-ambient, что у Аналитики/
+     Записей/Счетов (до этого — сплошной #F7F9FC → #EAF1FB), белые карточки с мягкой тенью, синий
      #3478F6 — единственный акцент интерфейса, зелёный/красный — только для денег.
      Палитра включается переопределением токенов на .app, пока активен #scrRecords: всё
      внутри .app (шапка, период, карточка, список) берёт --mm-*; экраны Аналитики/Счетов/
@@ -2378,19 +2379,14 @@
     --income:var(--mm-income); --income-soft:var(--mm-income-soft);
     --expense:var(--mm-expense); --expense-soft:var(--mm-expense-soft);
     --line:var(--mm-line); --card:var(--mm-card); --card2:var(--mm-tile); --bg2:var(--mm-tile);
-    --nav-blue:var(--mm-blue); --accent-soft:var(--mm-blue-soft);
-    background:var(--mm-bg)}
-  body:has(#scrRecords.active){background:var(--mm-bg)}
-  /* системная область сверху (TASK_066: красит фон корневого html) — цвет фона Главной */
-  html:has(#scrRecords.active):not(:has(.overlay.show)){background:var(--mm-bg)}
-  /* голубая сцена TASK_047/054/064 на Главной не рисуется; canvas вне экрана → AF.HeroCanvas
-     ставит рендер на паузу (IntersectionObserver), на остальных immersive-экранах — как было */
-  .app:has(#scrRecords.active) .finance-ambient{display:none}
+    --nav-blue:var(--mm-blue); --accent-soft:var(--mm-blue-soft)}
+  /* TASK_068: фон Главной — общая голубая сцена .finance-ambient (TASK_047/054/064), как на
+     Аналитике, Записях и Счетах: собственный сплошной фон Главной (.app / body / html) и
+     скрытие сцены убраны. Системная область сверху — общее правило TASK_066 (--status-bar). */
 
   /* --- DashboardHeader: аватар (+ индикатор уведомлений) · поиск · аналитика --- */
-  .app:has(#scrRecords.active) .topbar{background:var(--mm-bg);box-shadow:none}
-  .app:has(#scrRecords.active) .topbar.scrolled{background:var(--mm-bg-blur);box-shadow:0 1px 0 var(--mm-line);
-    -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+  /* TASK_068: шапка как на остальных immersive-экранах — прозрачная над сценой, при прокрутке
+     прежнее стекло .scrolled; капсулы поиска и аналитики остаются белыми */
   .app:has(#scrRecords.active) .topbar .row1{gap:10px}
   .app:has(#scrRecords.active) .hdr-search{flex:1 1 auto;width:auto;justify-content:flex-start;
     background:var(--mm-card);border:1px solid var(--mm-line);color:var(--mm-muted);box-shadow:0 1px 2px rgba(21,27,43,.03);
@@ -2502,10 +2498,17 @@
 
   /* --- AddTransactionButton (TASK_067A): круглая синяя «＋» в заголовке «Записи».
      Заголовок прилипает к верху .scroll-area (под .topbar) на всю длину списка Главной:
-     непрозрачный фон Главной закрывает строки под ним, поэтому кнопка не перекрывает
-     операции ни в покое, ни при прокрутке. Отрицательные поля + padding — фон на всю ширину. --- */
+     прилипший заголовок получает непрозрачное стекло (TASK_068: .stuck), поэтому кнопка не
+     перекрывает операции ни в покое, ни при прокрутке. Отрицательные поля + padding — фон на всю ширину. --- */
   #scrRecords .home-list-head.rec-head{position:sticky;top:-1px;z-index:5;display:flex;align-items:center;justify-content:space-between;
-    gap:12px;margin:14px -16px 0;padding:7px 16px 4px;background:var(--mm-bg);font-size:18px}
+    gap:12px;margin:14px -16px 0;padding:7px 16px 4px;background:transparent;font-size:18px;
+    transition:background-color .2s ease,box-shadow .2s ease}
+  /* TASK_068: над голубой сценой заголовок в покое прозрачен; прилипнув под шапкой (.stuck —
+     ставит обработчик прокрутки), получает то же стекло, что .topbar.scrolled, и закрывает
+     строки под собой — «+» по-прежнему не лежит поверх операций */
+  #scrRecords .home-list-head.rec-head.stuck{background:var(--bg-blur);box-shadow:0 1px 0 var(--mm-line);
+    -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+  @media (prefers-reduced-motion:reduce){#scrRecords .home-list-head.rec-head{transition:none}}
   .rec-head>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rec-add{flex:none;width:44px;height:44px;border-radius:50%;border:none;padding:0;cursor:pointer;
     display:flex;align-items:center;justify-content:center;color:#fff;background:var(--mm-blue);
@@ -3971,10 +3974,8 @@ function syncStatusBarColor(){
   const m=document.getElementById('themeColorMeta');
   if(!m)return;
   let c='';
-  // TASK_067: на Главной голубой сцены нет — системная область в цвет её фона (--mm-bg)
-  const home=document.getElementById('scrRecords');
-  const tok=home&&home.classList.contains('active')?'--mm-bg':'--status-bar';
-  try{c=getComputedStyle(document.documentElement).getPropertyValue(tok).trim();}catch(e){c='';}
+  // TASK_068: Главная снова на общей голубой сцене — системная область везде --status-bar
+  try{c=getComputedStyle(document.documentElement).getPropertyValue('--status-bar').trim();}catch(e){c='';}
   if(c)m.setAttribute('content',c);
 }
 
@@ -6769,7 +6770,7 @@ function showScreen(id){
   $$('.nav button[data-s]').forEach(b=>{const on=b.dataset.s===id;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   moveNavIndicator();
   navCompact.expand(); // TASK_063: новый раздел — панель снова полная
-  syncStatusBarColor(); // TASK_067: цвет системной области зависит от экрана (Главная — --mm-bg)
+  syncStatusBarColor(); // TASK_066: цвет системной области зависит от экрана (--status-bar / --bg)
   // глобальный период не нужен на «Счета»/«Настройки»; на «Бюджетах» — только навигация по месяцам
   const noPeriod=(id==='scrMore'||id==='scrAccounts'||id==='scrJournal'); // TASK_056: «Записи» — журнал целиком, без периода
   if(id==='scrBudgets')period='month'; // бюджеты всегда месячные → навигация по месяцам
@@ -8334,7 +8335,10 @@ $('#budLimit').addEventListener('keydown',e=>{if(e.key==='Enter')saveBudget();})
    TASK_063: тот же единственный обработчик ведёт и компактную навигацию (navCompact). */
 (function(){
   const tb=$('#topbar'),sa=$('#scrollArea');if(!tb||!sa)return;
-  const sync=()=>{tb.classList.toggle('scrolled',(sa.scrollTop||0)>4);navCompact.onScroll(sa);}
+  // TASK_068: заголовок «Записи» Главной прилип под шапкой → .stuck (стекло вместо прозрачного фона)
+  const rh=document.querySelector('#scrRecords .rec-head');
+  const sync=()=>{tb.classList.toggle('scrolled',(sa.scrollTop||0)>4);navCompact.onScroll(sa);
+    if(rh&&rh.offsetParent)rh.classList.toggle('stuck',rh.getBoundingClientRect().top<=tb.getBoundingClientRect().bottom+1);}
   sa.addEventListener('scroll',sync,{passive:true});
   sync();
 })();
