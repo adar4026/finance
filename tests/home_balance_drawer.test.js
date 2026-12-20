@@ -49,21 +49,19 @@ const drawerBlock = block(/<div class="overlay drawer-ov" id="drawerOverlay">/, 
   assertTrue(!/Общий баланс/.test(homeBlockNoComments), 'Главная: текста «Общий баланс» на экране больше нет (вне комментариев)');
 }
 
-// ============ §2 — порядок: месяц → Доходы/Расходы/Поток → «Записи» ============
+// ============ §2 — порядок: месяц → NetIncomeCard (TASK_067) → «Записи» ============
 {
   const monthIdx = homeBlock.indexOf('id="fcMonthSwitch"');
-  const statsIdx = homeBlock.indexOf('class="hb-stats"');
+  const cardIdx = homeBlock.indexOf('id="finCard"');
   const listHeadIdx = homeBlock.indexOf('class="home-list-head');
   const recentIdx = homeBlock.indexOf('id="recentList"');
-  assertTrue(monthIdx > -1 && statsIdx > monthIdx, '#fcMonthSwitch идёт раньше .hb-stats');
-  assertTrue(statsIdx > -1 && listHeadIdx > statsIdx, '.hb-stats идёт раньше .home-list-head («Записи»)');
+  assertTrue(monthIdx > -1 && cardIdx > monthIdx, '#fcMonthSwitch идёт раньше #finCard');
+  assertTrue(cardIdx > -1 && listHeadIdx > cardIdx, '#finCard идёт раньше .home-list-head («Записи»)');
   assertTrue(listHeadIdx > -1 && recentIdx > listHeadIdx, '«Записи» идёт раньше #recentList');
-  // .hero-balance#finCard содержит ровно три .hb-stat, затем (TASK_053) визуальную шкалу
-  // .hb-ratio, и сразу закрывается — сразу после него «Записи». Без .hb-head/.hb-val/.fc-chg —
-  // они остаются перенесёнными в шторку (TASK_049), .hb-ratio не их возврат.
-  assertTrue(
-    /<div class="hero-balance" id="finCard">\s*<div class="hb-stats">\s*<div class="hb-stat">.*?<\/div>\s*<div class="hb-stat">.*?<\/div>\s*<div class="hb-stat">.*?<\/div>\s*<\/div>\s*(?:<!--[\s\S]*?-->\s*)?<div class="hb-ratio" id="fcRatio"[\s\S]*?<\/div>\s*<\/div>\s*<div class="home-list-head list-head-add"><span>Записи<\/span><button class="list-add" id="addBtn"[^>]*>[\s\S]*?<\/button><\/div>\s*<div id="recentList"><\/div>/.test(homeBlock),
-    '.hero-balance#finCard — .hb-stats (ровно 3 показателя, без .hb-head/.hb-val/.fc-chg) + шкала .hb-ratio (TASK_053), сразу за ним «Записи» и #recentList — без прочих промежуточных блоков');
+  // TASK_067: #finCard — NetIncomeCard; общий баланс (.hb-head/.hb-val/.fc-chg) остаётся в шторке
+  // (TASK_049) — проверено в §1; за карточкой сразу «Записи» и #recentList.
+  assertTrue(/<section class="nic-card" id="finCard"[^>]*>[\s\S]*?<\/section>\s*<div class="home-list-head"><span>Записи<\/span><\/div>\s*<div id="recentList"><\/div>/.test(homeBlock),
+    '#finCard (NetIncomeCard), сразу за ним «Записи» и #recentList — без прочих промежуточных блоков');
 }
 
 // ============ §3 — «Общий баланс» перенесён (не продублирован) в шторку ============

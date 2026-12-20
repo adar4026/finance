@@ -28,48 +28,48 @@
 <!-- TASK_061: ?v= у локальных скриптов = номер кэша в sw.js (finance-vNNN). HTML всегда
      получает «свой» JS: HTTP-кэш GitHub Pages (max-age=600) не смешает новый HTML со старым JS.
      Поднимается вместе с cache version при каждом релизе (tests/pwa_cache.test.js). -->
-<script src="js/core/result.js?v=200"></script>
-<script src="js/core/ids.js?v=200"></script>
-<script src="js/core/app_info.js?v=200"></script>
+<script src="js/core/result.js?v=201"></script>
+<script src="js/core/ids.js?v=201"></script>
+<script src="js/core/app_info.js?v=201"></script>
 <!-- TASK_015: подключается ДО store.js — migrate() при первом load() должен
      видеть сервис. Если файл почему-то не приехал (CDN-рассинхронизация),
      приложение стартует без нормализации метаданных, но не падает. -->
-<script src="js/services/tx_meta_service.js?v=200"></script>
+<script src="js/services/tx_meta_service.js?v=201"></script>
 <!-- TASK_023: тоже ДО store.js — migrate() нормализует settings.security при
      первом load(). Если файл не приехал, приложение стартует с прежним
      поведением блокировки (код на входе) и не падает. -->
-<script src="js/services/security_service.js?v=200"></script>
+<script src="js/services/security_service.js?v=201"></script>
 <!-- TASK_044: тоже ДО store.js — migrate() нормализует time операций при
      первом load(); тот же сервис задаёт порядок операций внутри дня. -->
-<script src="js/services/tx_time_service.js?v=200"></script>
-<script src="js/database/store.js?v=200"></script>
-<script src="js/services/currency_service.js?v=200"></script>
-<script src="js/services/account_service.js?v=200"></script>
-<script src="js/services/tx_form_service.js?v=200"></script>
-<script src="js/services/period_service.js?v=200"></script>
-<script src="js/services/place_breakdown_service.js?v=200"></script>
-<script src="js/services/finance_card_service.js?v=200"></script>
-<script src="js/services/analytics_service.js?v=200"></script>
-<script src="js/services/budget_service.js?v=200"></script>
-<script src="js/services/goal_service.js?v=200"></script>
-<script src="js/services/forecast_service.js?v=200"></script>
+<script src="js/services/tx_time_service.js?v=201"></script>
+<script src="js/database/store.js?v=201"></script>
+<script src="js/services/currency_service.js?v=201"></script>
+<script src="js/services/account_service.js?v=201"></script>
+<script src="js/services/tx_form_service.js?v=201"></script>
+<script src="js/services/period_service.js?v=201"></script>
+<script src="js/services/place_breakdown_service.js?v=201"></script>
+<script src="js/services/finance_card_service.js?v=201"></script>
+<script src="js/services/analytics_service.js?v=201"></script>
+<script src="js/services/budget_service.js?v=201"></script>
+<script src="js/services/goal_service.js?v=201"></script>
+<script src="js/services/forecast_service.js?v=201"></script>
 <!-- TASK_061: регулярные платежи — после forecast_service (использует его даты) -->
-<script src="js/services/recurring_service.js?v=200"></script>
-<script src="js/services/health_score_service.js?v=200"></script>
-<script src="js/services/xlsx_writer_service.js?v=200"></script>
-<script src="js/services/export_service.js?v=200"></script>
-<script src="js/services/backup_service.js?v=200"></script>
-<script src="js/services/csv_parser_service.js?v=200"></script>
-<script src="js/services/import_source_service.js?v=200"></script>
-<script src="js/services/import_mapping_service.js?v=200"></script>
-<script src="js/services/import_service.js?v=200"></script>
+<script src="js/services/recurring_service.js?v=201"></script>
+<script src="js/services/health_score_service.js?v=201"></script>
+<script src="js/services/xlsx_writer_service.js?v=201"></script>
+<script src="js/services/export_service.js?v=201"></script>
+<script src="js/services/backup_service.js?v=201"></script>
+<script src="js/services/csv_parser_service.js?v=201"></script>
+<script src="js/services/import_source_service.js?v=201"></script>
+<script src="js/services/import_mapping_service.js?v=201"></script>
+<script src="js/services/import_service.js?v=201"></script>
 <!-- TASK_016 -->
-<script src="js/services/category_taxonomy_service.js?v=200"></script>
-<script src="js/services/demo_data_service.js?v=200"></script>
-<script src="js/services/search_service.js?v=200"></script>
-<script src="js/services/haptics_service.js?v=200"></script>
-<script src="js/services/amount_input_service.js?v=200"></script>
-<script src="js/ui/hero_canvas.js?v=200"></script>
+<script src="js/services/category_taxonomy_service.js?v=201"></script>
+<script src="js/services/demo_data_service.js?v=201"></script>
+<script src="js/services/search_service.js?v=201"></script>
+<script src="js/services/haptics_service.js?v=201"></script>
+<script src="js/services/amount_input_service.js?v=201"></script>
+<script src="js/ui/hero_canvas.js?v=201"></script>
 <style>
   /* Alex Finance Design Tokens (Product Book Part 2/4) */
   :root, [data-theme="light"]{
@@ -82,7 +82,7 @@
     --warn:#f59e0b; --warn-soft:#f59e0b1f;
     --info:#4dabf7; --info-soft:#4dabf71f;
     --shadow:0 8px 30px rgba(40,50,120,.08);
-    --radius:20px; --navh:64px; /* TASK_057: компактная капсула (LexCar b2e5423) */
+    --radius:20px; --navh:58px; /* TASK_067: высота белой нижней панели без safe-area (было 64 — капсула TASK_057) */
     --navh-compact:54px; /* TASK_063: капсула при прокрутке вниз (54 − padding 2×4 − контур 2×1 = вкладка 44px) */
     /* TASK_063: ширина компактной капсулы — по содержимому: число вкладок × ширина вкладки + padding 2×7 +
        контур 2×1 (5 × 50 + 16 = 266px); на узком экране ограничена отступом ≥12px (--nav-compact-inset) */
@@ -122,15 +122,6 @@
     --nav-glint:rgba(255,255,255,.44);
     --nav-pill-edge-light:rgba(255,255,255,.34);
     --nav-pill-edge-dark:rgba(22,24,31,.06);
-    /* TASK_063: кнопка «＋» у заголовка «Записи» — полупрозрачное голубое стекло (референс Revolut):
-       фон Главной просвечивает и размывается; плотность подобрана так, чтобы белый плюс читался на
-       светлом фоне (≥3:1); -solid — без backdrop-filter; -hover — только для устройств с указателем */
-    --list-add-bg:rgba(58,120,240,.74);
-    --list-add-bg-hover:rgba(58,120,240,.82);
-    --list-add-bg-solid:rgba(62,118,236,.94);
-    --list-add-border:rgba(255,255,255,.55);
-    --list-add-shadow:0 2px 8px rgba(40,70,160,.12),inset 0 1px 0 rgba(255,255,255,.30);
-    --list-add-blur:14px;
     /* Главная финансовая карточка (TASK_003) — системный светлый grouped-фон экрана и белая карточка */
     --home-bg:#f2f2f7;
     --fincard-shadow:0 10px 26px rgba(30,41,80,.08);
@@ -180,6 +171,17 @@
        #7395d8…#bde5ff) — системная полоса сверху сливается с фоном Главной вместо
        прежнего почти белого #f4f6fb. Геометрия вьюпорта не меняется. */
     --status-bar:#9dc1f3;
+    /* TASK_067: Modern Minimalism — палитра Главной (и нижней навигации). Отдельные токены
+       --mm-*: на Главной они переопределяют --text/--muted/--income/... только внутри .app,
+       пока активен #scrRecords; остальные экраны и шторки палитру не меняют. */
+    --mm-bg:#F7F9FC; --mm-card:#FFFFFF; --mm-text:#151B2B; --mm-muted:#8A94A6;
+    --mm-blue:#3478F6; --mm-blue-soft:rgba(52,120,246,.10);
+    --mm-income:#16B765; --mm-income-soft:rgba(22,183,101,.11);
+    --mm-expense:#EB5050; --mm-expense-soft:rgba(235,80,80,.10);
+    --mm-line:#E9EDF3; --mm-tile:#F7F9FC; --mm-bg-blur:rgba(247,249,252,.86);
+    --mm-shadow:0 1px 2px rgba(21,27,43,.04),0 8px 24px rgba(21,27,43,.05);
+    --mm-fab-shadow:0 6px 18px rgba(52,120,246,.32);
+    --mm-radius:22px;
     /* ===== Страница операции (TASK_014) — локальные семантические токены экрана.
        Глобальные --expense/--income намеренно НЕ переопределяются: они управляют
        цветом сумм в списках, на Главной и в аналитике и остаются как были. ===== */
@@ -232,12 +234,6 @@
     --nav-pill-edge-light:rgba(255,255,255,.18);
     --nav-pill-edge-dark:rgba(0,0,0,.18);
     /* тёмная тема: то же стекло, светлее и прозрачнее — без «неона» (нет свечения, только тонкий контур) */
-    --list-add-bg:rgba(110,160,255,.28);
-    --list-add-bg-hover:rgba(110,160,255,.36);
-    --list-add-bg-solid:rgba(58,84,150,.96);
-    --list-add-border:rgba(170,200,255,.32);
-    --list-add-shadow:0 2px 10px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.16);
-    --list-add-blur:14px;
     /* Главная финансовая карточка (TASK_003) — тёмная тема переиспользует существующий --bg2, не инверсия светлой */
     --home-bg:var(--bg2);
     --fincard-shadow:0 10px 26px rgba(0,0,0,.32);
@@ -272,6 +268,15 @@
     --hero-gl-light:.13;
     /* TASK_065: тем же замером для тёмной темы — среднее #1e325b (было #0f1115) */
     --status-bar:#1e325b;
+    /* TASK_067: Modern Minimalism в тёмной теме — та же структура, приглушённые тона */
+    --mm-bg:#0f1115; --mm-card:#1c2029; --mm-text:#eef1f7; --mm-muted:#8f98aa;
+    --mm-blue:#4c8dff; --mm-blue-soft:rgba(76,141,255,.16);
+    --mm-income:#2fd27a; --mm-income-soft:rgba(47,210,122,.14);
+    --mm-expense:#ff6b6b; --mm-expense-soft:rgba(255,107,107,.14);
+    --mm-line:#2a2f3a; --mm-tile:#151820; --mm-bg-blur:rgba(15,17,21,.86);
+    --mm-shadow:0 1px 2px rgba(0,0,0,.30),0 8px 24px rgba(0,0,0,.22);
+    --mm-fab-shadow:0 6px 18px rgba(0,0,0,.45);
+    --mm-radius:22px;
     /* Страница операции (TASK_014) — тёмная тема не инверсия светлой, а
        отдельный набор: глубокий графитовый фон, карточки отделены по тону. */
     --tx-page-bg:#121317;
@@ -720,8 +725,8 @@
      CSS-переходов на этих свойствах нет — иначе значение «догоняло» бы прокрутку с задержкой;
      сглаживание крупных скачков (wheel/PageDown) и анимация при смене вкладки — в navCompact
      (ограничение прогресса на кадр). Стекло, контур, тень, радиус, пять колонок и ширина pill
-     (% от капсулы) не трогаются. «＋» в анимации не участвует — она у заголовка «Записи»
-     (.list-add). Резерв .scroll-area рассчитан на полную высоту — контент не перекрывается. */
+     (% от капсулы) не трогаются. «＋» в анимации не участвует (TASK_067: круглая
+     .fab-add над панелью). TASK_067: сжатие отключено — панель стала белой и неподвижной. Резерв .scroll-area рассчитан на полную высоту — контент не перекрывается. */
   .drawer{position:relative;width:86%;max-width:360px;height:100%;display:flex;flex-direction:column;
     border-radius:0 28px 28px 0;overflow:hidden;box-shadow:var(--nav-shadow);
     animation:drawerSlide .3s cubic-bezier(.22,.61,.36,1);
@@ -2218,23 +2223,6 @@
     text-shadow:0 1px 0 rgba(255,255,255,.35)}
   [data-theme="dark"] .hb-val{text-shadow:0 1px 8px rgba(0,0,0,.35)}
   .hero-balance .fc-chg{font-size:13px;margin-top:6px;min-height:18px}
-  /* Доходы / Расходы / Поток — в одну строку на любой ширине (320+), тонкие разделители, без плиток.
-     TASK_049: margin-top обнулён — блок больше не идёт следом за .hb-val/.fc-chg (перенесены в
-     шторку), а сразу под переключателем месяца; .hero-balance{padding-top:10px} даёт весь отступ. */
-  .hb-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:0;padding:2px 0}
-  .hb-stat{min-width:0;padding:0 4px;border-left:1px solid var(--hero-sep)}
-  .hb-stat:first-child{border-left:none}
-  .hb-l{font-size:12px;font-weight:600;color:var(--muted)}
-  .hb-stat .ci2-v{font-size:clamp(14px,4.4vw,17px);font-weight:800;letter-spacing:-.3px;margin-top:3px;color:var(--text)}
-  .hb-stat .ci2-v.inc{color:var(--income)} .hb-stat .ci2-v.exp{color:var(--expense)}
-  .hb-stat .ci2-v.flow-pos{color:var(--income)} .hb-stat .ci2-v.flow-neg{color:var(--expense)}
-  .hb-s{font-size:10.5px;color:var(--muted2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  /* TASK_053: тонкая шкала доходы/расходы под .hb-stats — без карточки/рамки/тени, компактный
-     отступ сверху, без нижнего (не сдвигает «Записи» лишним воздухом). Нейтральный var(--line),
-     когда нет ни доходов, ни расходов — сегменты тогда нулевой ширины и фон просвечивает. */
-  .hb-ratio{display:flex;height:8px;margin-top:8px;border-radius:999px;overflow:hidden;background:var(--line)}
-  .hb-ratio-inc{height:100%;background:var(--income)}
-  .hb-ratio-exp{height:100%;background:var(--expense)}
   /* TASK_048: «Общий капитал» на Счетах — тот же .hero-balance; глаз — inline в label, валюта — мелкой строкой */
   .acc-hero{padding:6px 0 4px}
   .acc-hero .hb-head{margin-left:0}
@@ -2253,26 +2241,6 @@
   .drawer-balance .fc-chg{font-size:12.5px;font-weight:500;margin-top:3px;min-height:auto}
   /* Заголовок секции списка */
   .home-list-head{font-size:17px;font-weight:800;letter-spacing:-.2px;color:var(--text);margin:26px 2px 8px}
-  /* TASK_063: «Записи» + кнопка «＋» справа на одной линии (по центру). Строка выше на высоту кнопки —
-     вертикальные отступы уменьшены так, что центр текста остаётся на прежнем месте (26 + 22/2 = 15 + 44/2);
-     заголовок сжимается многоточием, кнопка — никогда (flex:none), переполнения нет даже на 320px. */
-  .home-list-head.list-head-add{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:15px 2px 4px}
-  .list-head-add>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .list-add{flex:none;width:44px;height:44px;border-radius:50%;padding:0;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;color:#fff;
-    background:var(--list-add-bg);border:1px solid var(--list-add-border);box-shadow:var(--list-add-shadow);
-    -webkit-backdrop-filter:blur(var(--list-add-blur)) saturate(160%);
-    backdrop-filter:blur(var(--list-add-blur)) saturate(160%);
-    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-    transition:transform .18s cubic-bezier(.22,.61,.36,1),background-color .18s}
-  .list-add svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
-  .list-add:active{transform:scale(.96)}
-  @media (hover:hover) and (pointer:fine){.list-add:hover{background:var(--list-add-bg-hover)}}
-  .list-add:focus-visible{outline:2px solid var(--nav-active);outline-offset:3px}
-  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-    .list-add{background:var(--list-add-bg-solid)}
-  }
-  @media (prefers-reduced-motion: reduce){.list-add{transition:none}.list-add:active{transform:none}}
   #scrRecords .daygroup:first-child .dayhead{padding-top:6px}
 
   .ranges{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
@@ -2388,6 +2356,169 @@
   .stats-habit-row:last-child{border-bottom:none}
   .sh-l{font-size:13.5px}
   .sh-v{font-size:14px;font-weight:700;color:var(--accent)}
+
+  /* ===================================================================================
+     TASK_067: Главная — Modern Minimalism.
+     Принцип: светлый фон #F7F9FC без голубой сцены, белые карточки с мягкой тенью, синий
+     #3478F6 — единственный акцент интерфейса, зелёный/красный — только для денег.
+     Палитра включается переопределением токенов на .app, пока активен #scrRecords: всё
+     внутри .app (шапка, период, карточка, список) берёт --mm-*; экраны Аналитики/Счетов/
+     Бюджетов/Записей, шторки и оверлеи (они вне .app) остаются как были. Селекторы с
+     #scrRecords в :has() сильнее immersive-правил TASK_047/048 по специфичности.
+     =================================================================================== */
+  .app:has(#scrRecords.active){
+    --text:var(--mm-text); --muted:var(--mm-muted); --muted2:var(--mm-muted);
+    --income:var(--mm-income); --income-soft:var(--mm-income-soft);
+    --expense:var(--mm-expense); --expense-soft:var(--mm-expense-soft);
+    --line:var(--mm-line); --card:var(--mm-card); --card2:var(--mm-tile); --bg2:var(--mm-tile);
+    --nav-blue:var(--mm-blue); --accent-soft:var(--mm-blue-soft);
+    background:var(--mm-bg)}
+  body:has(#scrRecords.active){background:var(--mm-bg)}
+  /* системная область сверху (TASK_066: красит фон корневого html) — цвет фона Главной */
+  html:has(#scrRecords.active):not(:has(.overlay.show)){background:var(--mm-bg)}
+  /* голубая сцена TASK_047/054/064 на Главной не рисуется; canvas вне экрана → AF.HeroCanvas
+     ставит рендер на паузу (IntersectionObserver), на остальных immersive-экранах — как было */
+  .app:has(#scrRecords.active) .finance-ambient{display:none}
+
+  /* --- DashboardHeader: аватар (+ индикатор уведомлений) · поиск · аналитика --- */
+  .app:has(#scrRecords.active) .topbar{background:var(--mm-bg);box-shadow:none}
+  .app:has(#scrRecords.active) .topbar.scrolled{background:var(--mm-bg-blur);box-shadow:0 1px 0 var(--mm-line);
+    -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+  .app:has(#scrRecords.active) .topbar .row1{gap:10px}
+  .app:has(#scrRecords.active) .hdr-search{flex:1 1 auto;width:auto;justify-content:flex-start;
+    background:var(--mm-card);border:1px solid var(--mm-line);color:var(--mm-muted);box-shadow:0 1px 2px rgba(21,27,43,.03);
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  .app:has(#scrRecords.active) .hdr-search svg{stroke:var(--mm-muted)}
+  .app:has(#scrRecords.active) .hdr-ana{background:var(--mm-card);border:1px solid var(--mm-line);
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  .app:has(#scrRecords.active) .hdr-ana svg{stroke:var(--mm-blue)}
+
+  /* --- PeriodSelector: белая плашка, активный режим — синяя подложка и белый текст --- */
+  .app:has(#scrRecords.active) .subhead{padding:8px 16px 0}
+  .app:has(#scrRecords.active) .periods{background:var(--mm-card);border:1px solid var(--mm-line);border-radius:14px;
+    padding:4px;gap:2px;box-shadow:0 1px 2px rgba(21,27,43,.03)}
+  .app:has(#scrRecords.active) .periods button{padding:8px 2px;font-size:13px;font-weight:600;color:var(--mm-muted);border-radius:10px}
+  .app:has(#scrRecords.active) .periods button.on{color:#fff;font-weight:700}
+  .app:has(#scrRecords.active) .periods-indicator{top:4px;height:calc(100% - 8px);border-radius:10px;border:none;
+    background:var(--mm-blue);box-shadow:0 2px 8px rgba(52,120,246,.28);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+  /* --- PeriodNavigator: «‹ Декабрь 2026 ›» --- */
+  #scrRecords{padding-top:4px;padding-bottom:84px} /* резерв под AddTransactionButton (56 + 16 + воздух) */
+  #scrRecords #fcMonthSwitch{margin:8px 0 10px}
+  #scrRecords #fcMonthSwitch .m-label{font-size:17px;font-weight:700;color:var(--mm-text)}
+  #scrRecords #fcMonthSwitch .m-arrow{color:var(--mm-text)}
+  #scrRecords #fcMonthSwitch .m-arrow svg{width:22px;height:22px;stroke-width:2.2}
+  #scrRecords #fcMonthSwitch .m-arrow:disabled{color:var(--mm-muted)}
+
+  /* --- NetIncomeCard --- */
+  .nic-card{background:var(--mm-card);border-radius:var(--mm-radius);box-shadow:var(--mm-shadow);padding:18px 18px 18px;
+    min-width:0;overflow:hidden}
+  .nic-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+  .nic-label{font-size:14px;font-weight:600;color:var(--mm-muted);min-width:0}
+  .nic-period{flex:none;font-size:12px;font-weight:600;color:var(--mm-blue);background:var(--mm-blue-soft);
+    padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .nic-card .nic-flow{display:block;font-size:clamp(32px,10vw,42px);font-weight:800;letter-spacing:-1.2px;line-height:1.12;
+    margin-top:8px;color:var(--mm-text);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nic-card .nic-flow.flow-pos{color:var(--mm-income)}
+  .nic-card .nic-flow.flow-neg{color:var(--mm-expense)}
+  .nic-formula{font-size:12px;color:var(--mm-muted);margin-top:2px}
+  /* IncomeExpenseSummary */
+  .nic-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+  .nic-stat{background:var(--mm-tile);border-radius:16px;padding:12px 12px 11px;min-width:0}
+  .nic-stat-top{display:flex;align-items:center;gap:7px;min-width:0}
+  .nic-ic{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .nic-ic svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .nic-stat.inc .nic-ic{background:var(--mm-income-soft);color:var(--mm-income)}
+  .nic-stat.exp .nic-ic{background:var(--mm-expense-soft);color:var(--mm-expense)}
+  .nic-stat-l{font-size:13px;font-weight:600;color:var(--mm-muted)}
+  .nic-card .nic-stat-v{font-size:clamp(17px,5.2vw,21px);font-weight:800;letter-spacing:-.4px;line-height:1.2;margin-top:8px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nic-card .nic-stat-v.inc{color:var(--mm-income)}
+  .nic-card .nic-stat-v.exp{color:var(--mm-expense)}
+  .nic-stat-n{font-size:12px;color:var(--mm-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* IncomeDistribution: красное — потрачено, зелёное — осталось; без доходов — нейтральная линия */
+  .nic-dist{margin-top:18px}
+  .nic-dist-title{font-size:13px;font-weight:600;color:var(--mm-muted);margin-bottom:9px}
+  .nic-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--mm-line)}
+  .nic-bar-spent,.nic-bar-left{height:100%;width:0;transition:width .35s cubic-bezier(.22,.61,.36,1)}
+  .nic-bar-spent{background:var(--mm-expense)}
+  .nic-bar-left{background:var(--mm-income)}
+  @media (prefers-reduced-motion:reduce){.nic-bar-spent,.nic-bar-left{transition:none}}
+  /* две колонки «подпись над значением»: «Потрачено» слева, «Осталось/Перерасход» справа —
+     помещаются в одну строку на 320+ без переноса */
+  .nic-dist-legend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:11px}
+  .nic-leg{min-width:0;font-size:13px}
+  .nic-leg.left{text-align:right}
+  .nic-leg-top{display:flex;align-items:center;gap:6px;min-width:0}
+  .nic-leg.left .nic-leg-top{justify-content:flex-end}
+  .nic-leg-v{margin-top:3px;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+  .nic-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--mm-expense)}
+  .nic-leg.left .nic-dot{background:var(--mm-income)}
+  .nic-leg.left.over .nic-dot{background:var(--mm-expense)}
+  .nic-leg.left.none .nic-dot{background:var(--mm-line)}
+  .nic-leg-l{color:var(--mm-muted);font-weight:500;white-space:nowrap}
+  .nic-leg-v{color:var(--mm-text);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .nic-leg.left.over .nic-leg-v{color:var(--mm-expense)}
+
+  /* --- TransactionList / TransactionGroup --- */
+  #scrRecords .home-list-head{margin:24px 2px 2px;font-size:18px}
+  #scrRecords .dayhead{padding:16px 2px 8px}
+  #scrRecords .daygroup:first-child .dayhead{padding-top:8px}
+  #scrRecords .dayhead .dl{color:var(--mm-text);font-size:14px;font-weight:700}
+  .dayhead .dl{min-width:0;flex:1 1 auto;overflow-wrap:break-word}
+  .day-chips{flex:none;display:flex;align-items:center;gap:6px}
+  .day-chip{font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .day-chip.inc{color:var(--income);background:var(--income-soft)}
+  .day-chip.exp{color:var(--expense);background:var(--expense-soft)}
+  #scrRecords .home-daycard{border:none;border-radius:20px;box-shadow:var(--mm-shadow);background:var(--mm-card)}
+
+  /* --- TransactionItem (общая разметка homeTxRow(): Главная, «Записи», категория) --- */
+  .home-tx{gap:12px;padding:0 16px}
+  .home-tx .home-em{width:42px;height:42px;border-radius:14px;font-size:19px;margin-top:12px;align-self:flex-start}
+  .home-tx .home-body{align-items:flex-start;padding:13px 0}
+  .home-tx .home-title{font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.1px}
+  .home-tx .home-sub{font-size:12.5px;line-height:1.35;margin-top:3px}
+  /* счёт — неразрывно (иконка не отрывается от названия), длинное название — многоточием */
+  .home-tx .home-sub .home-acc{display:inline-block;max-width:100%;vertical-align:bottom;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;font-size:inherit;color:inherit}
+  .home-tx .home-note{font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:3px;white-space:normal;overflow-wrap:anywhere}
+  .home-tx .home-receipt{font-size:11px}
+  .home-tx .home-side{padding-top:1px}
+  .home-tx .home-amt{font-size:15.5px;font-weight:700;font-variant-numeric:tabular-nums}
+  #scrRecords .home-tx:active{background:var(--mm-tile)}
+
+  /* --- AddTransactionButton --- */
+  .fab-add{display:none;position:fixed;z-index:31;width:56px;height:56px;border-radius:50%;border:none;padding:0;
+    right:max(16px,calc(50% - 280px + 16px),env(safe-area-inset-right));
+    bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 16px);
+    align-items:center;justify-content:center;cursor:pointer;color:#fff;background:var(--mm-blue);box-shadow:var(--mm-fab-shadow);
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    transition:transform .18s cubic-bezier(.22,.61,.36,1),filter .18s,box-shadow .18s}
+  body:has(#scrRecords.active) .fab-add{display:flex}
+  .fab-add svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+  .fab-add:active{transform:scale(.94);filter:brightness(.95)}
+  @media (hover:hover) and (pointer:fine){.fab-add:hover{filter:brightness(1.06)}}
+  .fab-add:focus-visible{outline:2px solid var(--mm-blue);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){.fab-add{transition:none}.fab-add:active{transform:none}}
+  body.drawer-open .fab-add{filter:blur(6px) brightness(.92)}
+
+  /* --- BottomNavigation: белая панель на всю ширину, тонкая верхняя граница, активный — синий.
+     Заменяет плавающую стеклянную капсулу TASK_056/057/062/063 на всех экранах (навигация общая).
+     Сжатие при прокрутке (navCompact пишет --nav-p inline) отключено: --nav-p:0 !important
+     сильнее inline-значения без !important. Drag-жест и обработчики вкладок не тронуты;
+     стеклянная pill не рисуется — активную вкладку обозначает цвет. Высота 58 + safe-area. --- */
+  .nav{--nav-p:0 !important;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;
+    height:calc(var(--navh) + env(safe-area-inset-bottom));
+    padding:0 max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left));
+    background:var(--mm-card);border:none;border-top:1px solid var(--mm-line);border-radius:0;
+    box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+  .nav button{color:var(--mm-muted);gap:3px;font-size:11px;font-weight:600;border-radius:12px}
+  .nav button.on,.nav button.preview{color:var(--mm-blue)}
+  .nav button .ic svg{stroke-width:2}
+  .nav button.on .ic svg{stroke-width:2.3}
+  .nav-indicator{display:none}
+  .nav button:focus-visible{outline:2px solid var(--mm-blue);outline-offset:-4px}
+  @media (max-width:340px){.nav button{font-size:9.5px;padding:0 1px}}
 </style>
 </head>
 <body>
@@ -2457,22 +2588,44 @@
          renderFinanceCard() пишет в те же id независимо от их места в DOM. На Главной
          остаётся только Доходы/Расходы/Поток, первым блоком под переключателем месяца.
          Id (#fcInc/#fcExp/#fcFlow, #fcIncN/#fcExpN/#fcFlowN) и класс .ci2-v сохранены. -->
-    <div class="hero-balance" id="finCard">
-      <div class="hb-stats">
-        <div class="hb-stat"><div class="hb-l">Доходы</div><div class="ci2-v inc" id="fcInc">+€0</div><div class="hb-s" id="fcIncN">0 операций</div></div>
-        <div class="hb-stat"><div class="hb-l">Расходы</div><div class="ci2-v exp" id="fcExp">−€0</div><div class="hb-s" id="fcExpN">0 операций</div></div>
-        <div class="hb-stat"><div class="hb-l">Поток</div><div class="ci2-v" id="fcFlow">+€0</div><div class="hb-s" id="fcFlowN">за период</div></div>
+    <!-- TASK_067 (Modern Minimalism): NetIncomeCard — главная белая карточка Главной.
+         Финансовый результат (#fcFlow = Доходы − Расходы) крупно, ниже IncomeExpenseSummary
+         (Доходы/Расходы, ids #fcInc/#fcExp/#fcIncN/#fcExpN сохранены) и IncomeDistribution
+         (#fcDist*: потрачено/осталось от доходов, вместо шкалы TASK_053 #fcRatio). Все значения
+         пишет renderFinanceCard() из одного totals() — новых агрегаций нет. -->
+    <section class="nic-card" id="finCard" aria-label="Финансовый результат периода">
+      <div class="nic-head">
+        <span class="nic-label">Финансовый результат</span>
+        <span class="nic-period" id="fcFlowN">за период</span>
       </div>
-      <!-- TASK_053: чисто визуальная шкала соотношения доходов/расходов — без видимого текста/
-           процентов/легенды, ширины сегментов и aria-label пишет renderFinanceCard() из уже
-           посчитанного totals() (вторая агрегация не создаётся). -->
-      <div class="hb-ratio" id="fcRatio" role="img" aria-label="Нет доходов и расходов за период">
-        <div class="hb-ratio-inc" id="fcRatioInc" aria-hidden="true"></div>
-        <div class="hb-ratio-exp" id="fcRatioExp" aria-hidden="true"></div>
+      <div class="nic-flow ci2-v" id="fcFlow">+€0</div>
+      <div class="nic-formula">Доходы − Расходы</div>
+      <div class="nic-summary">
+        <div class="nic-stat inc">
+          <div class="nic-stat-top"><span class="nic-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="nic-stat-l">Доходы</span></div>
+          <div class="nic-stat-v ci2-v inc" id="fcInc">+€0</div>
+          <div class="nic-stat-n" id="fcIncN">0 операций</div>
+        </div>
+        <div class="nic-stat exp">
+          <div class="nic-stat-top"><span class="nic-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="nic-stat-l">Расходы</span></div>
+          <div class="nic-stat-v ci2-v exp" id="fcExp">−€0</div>
+          <div class="nic-stat-n" id="fcExpN">0 операций</div>
+        </div>
       </div>
-    </div>
+      <div class="nic-dist" id="fcDist">
+        <div class="nic-dist-title">Распределение доходов</div>
+        <div class="nic-bar" id="fcDistBar" role="img" aria-label="Нет доходов за период">
+          <div class="nic-bar-spent" id="fcDistSpent" aria-hidden="true"></div>
+          <div class="nic-bar-left" id="fcDistLeft" aria-hidden="true"></div>
+        </div>
+        <div class="nic-dist-legend">
+          <div class="nic-leg spent"><div class="nic-leg-top"><span class="nic-dot" aria-hidden="true"></span><span class="nic-leg-l">Потрачено</span></div><div class="nic-leg-v" id="fcDistSpentTxt">—</div></div>
+          <div class="nic-leg left" id="fcDistLeftRow"><div class="nic-leg-top"><span class="nic-dot" aria-hidden="true"></span><span class="nic-leg-l" id="fcDistLeftLbl">Осталось</span></div><div class="nic-leg-v" id="fcDistLeftTxt">—</div></div>
+        </div>
+      </div>
+    </section>
 
-    <div class="home-list-head list-head-add"><span>Записи</span><button class="list-add" id="addBtn" type="button" aria-label="Добавить операцию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <div class="home-list-head"><span>Записи</span></div>
     <div id="recentList"></div>
   </div>
 
@@ -2592,7 +2745,7 @@
 
 <!-- Bottom nav — TASK_056: floating glass capsule, пять вкладок (Записи — по центру), одна glass pill
      (#navIndicator) переезжает между колонками; drag-жест — navDrag. Кнопки «＋» у капсулы нет —
-     TASK_063: она у заголовка «Записи» на Главной (#addBtn), действие то же — openSheet(null). -->
+     TASK_067: это круглая синяя .fab-add Главной (#addBtn, ниже), действие то же — openSheet(null). -->
 <div class="nav" role="navigation" aria-label="Разделы" style="--nav-count:5">
   <div class="nav-indicator" id="navIndicator" aria-hidden="true"></div>
   <button class="on" data-s="scrRecords" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 10v9h12v-9"/></svg></span><span class="lb">Главная</span></button>
@@ -2601,6 +2754,12 @@
   <button data-s="scrAccounts"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 10.5h18"/></svg></span><span class="lb">Счета</span></button>
   <button data-s="scrBudgets"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/></svg></span><span class="lb">Бюджеты</span></button>
 </div>
+
+<!-- TASK_067: AddTransactionButton — круглая синяя кнопка «＋» Главной (тот же #addBtn и то же
+     действие openSheet(null), раньше — у заголовка «Записи»). Вне .scroll-area/.screen: на
+     предках нет transform-анимации, position:fixed не «прыгает». Видна только на Главной
+     (CSS :has), под ней — резерв в конце списка, поэтому последнюю запись не перекрывает. -->
+<button class="fab-add" id="addBtn" type="button" aria-label="Добавить операцию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 
 <!-- Add / edit page (fullscreen, TASK_013) -->
 <div class="overlay" id="overlay" style="z-index:90;align-items:flex-start">
@@ -3801,7 +3960,10 @@ function syncStatusBarColor(){
   const m=document.getElementById('themeColorMeta');
   if(!m)return;
   let c='';
-  try{c=getComputedStyle(document.documentElement).getPropertyValue('--status-bar').trim();}catch(e){c='';}
+  // TASK_067: на Главной голубой сцены нет — системная область в цвет её фона (--mm-bg)
+  const home=document.getElementById('scrRecords');
+  const tok=home&&home.classList.contains('active')?'--mm-bg':'--status-bar';
+  try{c=getComputedStyle(document.documentElement).getPropertyValue(tok).trim();}catch(e){c='';}
   if(c)m.setAttribute('content',c);
 }
 
@@ -3973,9 +4135,13 @@ function homeGroupedTxHtml(list){
   const days=Object.keys(byDay).sort((a,b)=>b.localeCompare(a));
   return days.map(day=>{
     const items=AF.Services.TxTime.sortDay(byDay[day]); // TASK_044: время desc, без времени — ниже, по id
-    const net=items.reduce((s,t)=>s+(t.type==='transfer'?0:(t.type==='income'?t.amount:-t.amount)),0);
-    return `<div class="daygroup"><div class="dayhead"><span class="dl">${dayLabelFull(day)}</span>
-      <span class="dr" style="color:${net>=0?'var(--income)':'var(--expense)'}">${(net>=0?'+':'−')+num(Math.abs(net))}</span></div>
+    // TASK_067: TransactionGroup — у даты два небольших индикатора: доходы и расходы дня
+    // (переводы не входят), в базовой валюте (txBase — как в totals()); нулевой не выводится.
+    let dInc=0,dExp=0;
+    items.forEach(t=>{if(t.type==='income')dInc+=txBase(t);else if(t.type==='expense')dExp+=txBase(t);});
+    const chips=(dInc>0.004?`<span class="day-chip inc">+${num(dInc)}</span>`:'')+(dExp>0.004?`<span class="day-chip exp">−${num(dExp)}</span>`:'');
+    return `<div class="daygroup"><div class="dayhead"><span class="dl">${dayLabelShort(day)}</span>
+      ${chips?`<span class="day-chips">${chips}</span>`:''}</div>
       <div class="home-daycard">${items.map(homeTxRow).join('')}</div></div>`;
   }).join('');
 }
@@ -3990,6 +4156,10 @@ function applyTxTime(t,time){
   if(time)t.time=time;else delete t.time;
   return t;
 }
+// TASK_067: TransactionItem — иконка категории в цветной подложке, название операции
+// (получатель, если указан, иначе категория), строка деталей: время · категория/подкатегория
+// · счёт, отдельной строкой — заметка; сумма справа. Весь текст переносится (TASK_046), ничего
+// не обрезается многоточием. Дата — в заголовке группы. Та же разметка — на экране «Записи».
 function homeTxRow(t){
   if(t.type==='transfer'){
     const from=state.accounts.find(a=>a.id===t.from), to=state.accounts.find(a=>a.id===t.to);
@@ -4003,7 +4173,8 @@ function homeTxRow(t){
       <div class="home-body">
         <div class="home-main">
           <div class="home-title">Перевод</div>
-          <div class="home-sub">${txTimeHtml(t)}${from?esc(from.name):'?'} → ${to?esc(to.name):'?'}${t.note?' · '+esc(t.note):''}</div>
+          <div class="home-sub">${txTimeHtml(t)}${from?esc(from.name):'?'} → ${to?esc(to.name):'?'}</div>
+          ${t.note?`<div class="home-note">${esc(t.note)}</div>`:''}
         </div>
         <div class="home-side"><div class="home-amt trf">${amtTxt}</div></div>
       </div>
@@ -4012,20 +4183,22 @@ function homeTxRow(t){
   const c=catById(t.cat);
   const acc=state.accounts.find(a=>a.id===t.account);
   const sub=t.subcategoryId?subcatById(t.subcategoryId):null;
-  // TASK_015: payee первым — категория уже видна строкой выше, поэтому
-  // «Mercadona» информативнее подкатегории. Теги и место в списках не
-  // показываются (ОВ-6). Отсутствие поля ничего не меняет: filter(Boolean).
-  // TASK_044: время — первым, ненавязчиво (.home-time); без времени подзаголовок как раньше
-  const extra=txTimeHtml(t)+[t.payee||null,sub?sub.name:null,t.note?t.note:null].filter(Boolean).map(esc).join(' · ');
+  // TASK_015: payee — самое информативное имя операции; без него название — категория.
+  // TASK_044: время — первым в строке деталей; без времени строка как раньше.
+  const title=t.payee?esc(t.payee):esc(c.name);
+  const catTxt=t.payee?[c.name,sub?sub.name:null].filter(Boolean).map(esc).join(' › '):(sub?esc(sub.name):'');
+  const details=[catTxt||null,acc?`<span class="home-acc">${acc.emoji} ${esc(acc.name)}</span>`:null].filter(Boolean).join(' · ');
+  const tm=AF.Services.TxTime.normalize(t.time);
+  const subLine=[tm?`<span class="tx-time">${tm}</span>`:null,details||null].filter(Boolean).join(' · ');
   return `<div class="home-tx" data-id="${t.id}">
-    <div class="home-em" style="background:${c.color}2e">${c.emoji}</div>
+    <div class="home-em" style="background:${c.color}24">${c.emoji}</div>
     <div class="home-body">
       <div class="home-main">
-        <div class="home-title">${esc(c.name)}${t.receiptPath?' <span style="font-size:11px">🧾</span>':''}</div>
-        ${extra?`<div class="home-sub">${extra}</div>`:''}
+        <div class="home-title">${title}${t.receiptPath?' <span class="home-receipt" aria-label="Есть чек">🧾</span>':''}</div>
+        ${subLine?`<div class="home-sub">${subLine}</div>`:''}
+        ${t.note?`<div class="home-note">${esc(t.note)}</div>`:''}
       </div>
       <div class="home-side">
-        ${acc?`<div class="home-acc">${acc.emoji} ${esc(acc.name)}</div>`:''}
         <div class="home-amt ${t.type==='income'?'inc':'exp'}">${signed(t.amount,t.type)}</div>
       </div>
     </div>
@@ -4094,16 +4267,43 @@ function renderFinanceCard(){
   $('#fcExp').textContent='−'+num(totals.expense);
   const flowEl=$('#fcFlow');
   flowEl.textContent=(totals.flow>=0?'+':'−')+num(Math.abs(totals.flow));
-  flowEl.className='ci2-v'+(totals.flow>eps?' flow-pos':totals.flow<-eps?' flow-neg':'');
+  flowEl.className='nic-flow ci2-v'+(totals.flow>eps?' flow-pos':totals.flow<-eps?' flow-neg':'');
   $('#fcIncN').textContent=totals.incomeCount+' '+plural(totals.incomeCount,'операция','операции','операций');
   $('#fcExpN').textContent=totals.expenseCount+' '+plural(totals.expenseCount,'операция','операции','операций');
   $('#fcFlowN').textContent=suf;
 
-  // TASK_053: шкала доходы/расходы — из того же totals(), без своей агрегации.
-  const ratio=FC.ratio(totals);
-  $('#fcRatioInc').style.width=ratio.incomePct+'%';
-  $('#fcRatioExp').style.width=ratio.expensePct+'%';
-  $('#fcRatio').setAttribute('aria-label',ratio.hasData?`Доходы ${ratio.incomeLabelPct}%, расходы ${ratio.expenseLabelPct}%`:'Нет доходов и расходов за период');
+  // TASK_067: IncomeDistribution — «потрачено / осталось» от доходов, из того же totals()
+  // (FC.distribution — производная, без своей агрегации). Без доходов процентов нет вовсе.
+  renderIncomeDistribution(FC.distribution(totals));
+}
+// TASK_067: IncomeDistribution в NetIncomeCard. Ширины сегментов — d.spentPct/d.leftPct;
+// подписи — целые проценты и суммы (num() маскирует их при скрытых суммах). При доходах = 0
+// процентов не выводим: «Нет доходов» + сумма расходов; при перерасходе — «Перерасход».
+function renderIncomeDistribution(d){
+  const bar=$('#fcDistBar');if(!bar)return;
+  $('#fcDistSpent').style.width=d.spentPct+'%';
+  $('#fcDistLeft').style.width=d.leftPct+'%';
+  const leftRow=$('#fcDistLeftRow'), leftLbl=$('#fcDistLeftLbl');
+  if(!d.hasIncome){
+    $('#fcDistSpentTxt').textContent=d.spent>0?num(d.spent):'—';
+    leftLbl.textContent='Доходов нет';
+    $('#fcDistLeftTxt').textContent='';
+    leftRow.className='nic-leg left none';
+    bar.setAttribute('aria-label',d.spent>0?'Нет доходов за период, расходы '+num(d.spent):'Нет доходов за период');
+    return;
+  }
+  $('#fcDistSpentTxt').textContent=d.spentLabelPct+'% · '+num(d.spent);
+  if(d.over>0){
+    leftLbl.textContent='Перерасход';
+    $('#fcDistLeftTxt').textContent=num(d.over);
+    leftRow.className='nic-leg left over';
+    bar.setAttribute('aria-label',`Потрачено ${d.spentLabelPct}% доходов, перерасход`);
+  }else{
+    leftLbl.textContent='Осталось';
+    $('#fcDistLeftTxt').textContent=d.leftLabelPct+'% · '+num(d.left);
+    leftRow.className='nic-leg left';
+    bar.setAttribute('aria-label',`Потрачено ${d.spentLabelPct}% доходов, осталось ${d.leftLabelPct}%`);
+  }
 }
 function capPoints(range){
   // конец графика = позже из (сегодня, последняя операция) — чтобы пузырёк совпадал с капиталом
@@ -4176,6 +4376,22 @@ function renderCapChart(){
 function dayLabelFull(day){
   const s=new Date(day).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   return s.charAt(0).toUpperCase()+s.slice(1);
+}
+// TASK_067: компактная подпись даты для TransactionGroup — «Сегодня, 20 декабря», «Вчера, …»,
+// иначе «Пятница, 18 декабря»; год — только если не текущий. Короче dayLabelFull(), поэтому
+// рядом помещаются индикаторы доходов/расходов дня даже на 375px.
+function dayLabelShort(day,now){
+  now=now||new Date();
+  const d=new Date(day+'T12:00:00');
+  const key=x=>x.getFullYear()*10000+(x.getMonth()+1)*100+x.getDate();
+  const y=new Date(now);y.setDate(y.getDate()-1);
+  const opts={day:'numeric',month:'long'};
+  if(d.getFullYear()!==now.getFullYear())opts.year='numeric';
+  const dm=d.toLocaleDateString('ru-RU',opts);
+  if(key(d)===key(now))return 'Сегодня, '+dm;
+  if(key(d)===key(y))return 'Вчера, '+dm;
+  const wd=d.toLocaleDateString('ru-RU',{weekday:'long'});
+  return wd.charAt(0).toUpperCase()+wd.slice(1)+', '+dm;
 }
 function groupedTxHtml(list){
   if(!list.length)return `<div class="empty"><div class="big">🗒️</div><p>Нет операций за период.</p></div>`;
@@ -6244,7 +6460,7 @@ function moveNavIndicator(instant){
    ближайшей вкладке и только тогда вызывается существующий showScreen(). Геометрия
    читается один раз на pointerdown (не на каждом pointermove). Вертикальное движение —
    не drag (touch-action:pan-y, |dy|>|dx| до порога игнорируется). Кнопка «＋»
-   (#addBtn) — вне .nav (TASK_063: у заголовка «Записи»), в жесте не участвует.
+   (#addBtn) — вне .nav (TASK_067: плавающая .fab-add Главной), в жесте не участвует.
    Обычный tap (без порога) идёт по прежним onclick кнопок. */
 const NAV_PAD=7;             // внутренний отступ капсулы (см. .nav padding / .nav-indicator top/left)
 const NAV_DRAG_THRESHOLD=8;  // px по X, после которых жест — drag, а не tap
@@ -6520,6 +6736,7 @@ function showScreen(id){
   $$('.nav button[data-s]').forEach(b=>{const on=b.dataset.s===id;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   moveNavIndicator();
   navCompact.expand(); // TASK_063: новый раздел — панель снова полная
+  syncStatusBarColor(); // TASK_067: цвет системной области зависит от экрана (Главная — --mm-bg)
   // глобальный период не нужен на «Счета»/«Настройки»; на «Бюджетах» — только навигация по месяцам
   const noPeriod=(id==='scrMore'||id==='scrAccounts'||id==='scrJournal'); // TASK_056: «Записи» — журнал целиком, без периода
   if(id==='scrBudgets')period='month'; // бюджеты всегда месячные → навигация по месяцам

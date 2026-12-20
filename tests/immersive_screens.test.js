@@ -50,7 +50,11 @@ const SCOPE = '\\.app:has\\(\\.immersive\\.active\\)';
    '\\.subhead\\{padding-top:6px\\}', '\\.periods\\{background:transparent;border-color:transparent;padding:0;gap:0\\}',
    '\\.periods-indicator\\{top:0;height:100%'].forEach(rule =>
     assertTrue(new RegExp(`${SCOPE} ${rule}`).test(css), `правило "${rule.slice(0, 30)}…" в общем scope .immersive`));
-  assertTrue(!/\.app:has\(#scrRecords\.active\)/.test(css), 'Home-only scope (#scrRecords) больше не используется');
+  // TASK_067: Главная снова получает свой scope — Modern Minimalism поверх общей immersive-системы;
+  // правила общего scope выше не тронуты, Home-scope встречается только в блоке TASK_067.
+  const homeScoped = css.split('\n').filter(l => /\.app:has\(#scrRecords\.active\)/.test(l));
+  const mmStart = css.indexOf('TASK_067: Главная — Modern Minimalism');
+  assertTrue(mmStart > -1 && homeScoped.every(l => css.indexOf(l) > mmStart), 'Home-only scope (#scrRecords) — только в блоке TASK_067');
   assertEqual((html.match(/id="periods"/g) || []).length, 1, 'единственный #periods (общий для Главной и Аналитики)');
   assertTrue(/<div class="periods" id="anaCatSeg"/.test(html), 'сегмент Расходы/Доходы Аналитики — тот же .periods (тот же стиль capsule)');
 }

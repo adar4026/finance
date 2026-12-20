@@ -77,23 +77,21 @@ const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
 // ============ §3 — Home без карточек: header / сегмент / стрелки / баланс / показатели ============
 {
   assertTrue(!/<div class="fincard" id="finCard">/.test(html), 'белая карточка .fincard#finCard на Главной убрана');
-  assertTrue(/<div class="hero-balance" id="finCard">/.test(html), 'финансовый блок — .hero-balance без карточки');
+  // TASK_067: финансовый блок — белая карточка NetIncomeCard (.nic-card), а не .hero-balance
+  assertTrue(/<section class="nic-card" id="finCard"/.test(html), 'финансовый блок — NetIncomeCard .nic-card (TASK_067)');
   assertTrue(/<div class="fincard catx-summary">/.test(html) && /^\s*\.fincard\{/m.test(css), '.fincard сохранён для «Операций по категории» (#catTxOverlay)');
   const hb = ruleBody('.hero-balance') || '';
   assertTrue(!/background|border|box-shadow/.test(hb), '.hero-balance: без фона/рамки/тени (не карточка и не капсула)');
   // все id, которые заполняет renderFinanceCard(), на месте
   ['fcVal', 'fcChg', 'fcEye', 'fcInc', 'fcExp', 'fcFlow', 'fcIncN', 'fcExpN', 'fcFlowN', 'fcMonthLabel', 'fcMonthPrev', 'fcMonthNext']
     .forEach(id => assertEqual((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1, `id="${id}" единственный и сохранён`));
-  assertTrue(/<div class="ci2-v inc" id="fcInc">/.test(html) && /<div class="ci2-v" id="fcFlow">/.test(html),
-    'значения показателей сохраняют класс .ci2-v (renderFinanceCard() переписывает className #fcFlow как "ci2-v …")');
-  const stats = ruleBody('.hb-stats') || '';
-  assertTrue(/display:grid;grid-template-columns:repeat\(3,1fr\)/.test(stats), 'Доходы/Расходы/Поток — grid 3×1fr (одна строка на 320px)');
-  assertTrue(/\.hb-stat\{[^}]*border-left:1px solid var\(--hero-sep\)/.test(css) && /\.hb-stat:first-child\{border-left:none\}/.test(css),
-    'между показателями — тонкие разделители, без плиток');
-  assertTrue(!/\.hb-stat\{[^}]*background/.test(css), '.hb-stat без фона (не карточки)');
+  assertTrue(/<div class="nic-stat-v ci2-v inc" id="fcInc">/.test(html) && /<div class="nic-flow ci2-v" id="fcFlow">/.test(html),
+    'значения показателей сохраняют класс .ci2-v (TASK_067: renderFinanceCard() переписывает className #fcFlow как "nic-flow ci2-v …")');
+  assertTrue(/flowEl\.className='nic-flow ci2-v'\+/.test(html), 'renderFinanceCard() сохраняет класс .nic-flow');
   const val = ruleBody('.hb-val') || '';
   assertTrue(/font-size:clamp\(/.test(val) && /font-weight:800/.test(val), 'баланс — крупный, responsive через clamp()');
-  assertTrue(/\.hb-stat \.ci2-v\{font-size:clamp\(/.test(css), 'показатели — responsive font-size через clamp()');
+  assertTrue(/\.nic-card \.nic-flow\{[^}]*font-size:clamp\(/.test(css) && /\.nic-card \.nic-stat-v\{font-size:clamp\(/.test(css),
+    'показатели — responsive font-size через clamp() (TASK_067)');
   // header на Главной
   assertTrue(/\.app:has\(\.immersive\.active\) \.topbar:not\(\.scrolled\)\{background:transparent\}/.test(css), 'header на Главной прозрачный (стекло .scrolled при прокрутке сохранено)');
   assertTrue(/\.app:has\(\.immersive\.active\) \.hdr-search\{flex:0 1 auto;width:min\(54%,208px\)/.test(css), 'поиск — компактная капсула по центру, не на всю ширину');
@@ -103,7 +101,7 @@ const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
   assertTrue(/\.app:has\(\.immersive\.active\) \.periods-indicator\{top:0;height:100%/.test(css), 'активный пункт — capsule на том же #periodsIndicator (логика не дублируется)');
   assertTrue(/\.month-switch \.m-arrow\{width:44px;height:44px/.test(css), 'стрелки периода: touch target 44×44 (TASK_048: базовое правило .month-switch, общее с #navrow)');
   assertTrue(/\.month-switch \.m-arrow svg\{width:30px;height:30px/.test(css), 'шеврон стрелок ~30px');
-  assertTrue(/<div class="home-list-head list-head-add"><span>Записи<\/span><button class="list-add" id="addBtn"[^>]*>[\s\S]*?<\/button><\/div>\s*<div id="recentList"><\/div>/.test(html), 'заголовок «Записи» (TASK_063: с кнопкой «＋» справа) перед списком, список не изменён');
+  assertTrue(/<div class="home-list-head"><span>Записи<\/span><\/div>\s*<div id="recentList"><\/div>/.test(html), 'заголовок «Записи» перед списком (TASK_067: «＋» — плавающая .fab-add)');
   // .periods вне Главной (Аналитика) — базовое правило не тронуто
   assertTrue(/^\s*\.periods\{position:relative;display:flex;background:var\(--card\);border:1px solid var\(--line\);border-radius:12px;padding:3px;gap:2px\}/m.test(css),
     'базовое правило .periods (Аналитика) не изменено');

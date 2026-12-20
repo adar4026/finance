@@ -42,7 +42,7 @@ const dark = block(/\[data-theme="dark"\]\{/, '*{box-sizing', 'тёмные то
 
 // ---------- §1. Разметка: пять вкладок в капсуле, «Записи» по центру, «＋» вне капсулы ----------
 {
-  const nav = block(/<div class="nav" role="navigation"/, '</div>\n\n<!-- Add / edit page', 'разметка .nav');
+  const nav = block(/<div class="nav" role="navigation"/, '</div>\n\n<!-- TASK_067: AddTransactionButton', 'разметка .nav');
   const tabs = [...nav.matchAll(/data-s="(scr\w+)"/g)].map(m => m[1]);
   assertEqual(tabs, ['scrRecords', 'scrCharts', 'scrJournal', 'scrAccounts', 'scrBudgets'],
     'пять вкладок в порядке Главная · Аналитика · Записи · Счета · Бюджеты');
@@ -58,8 +58,8 @@ const dark = block(/\[data-theme="dark"\]\{/, '*{box-sizing', 'тёмные то
   // TASK_063: «＋» больше не floating-кнопка у капсулы — она у заголовка «Записи» на Главной
   // (подробные проверки — tests/bottom_nav_compact.test.js §4)
   assertTrue(!/nav-add/.test(html), 'TASK_063: floating-кнопки .nav-add у капсулы больше нет');
-  assertTrue(/<button class="list-add" id="addBtn" type="button" aria-label="Добавить операцию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"\/><\/svg><\/button>/.test(html),
-    '«＋» — тот же #addBtn, aria-label и иконка (TASK_063: .list-add у заголовка «Записи»)');
+  assertTrue(/<button class="fab-add" id="addBtn" type="button" aria-label="Добавить операцию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"\/><\/svg><\/button>/.test(html),
+    '«＋» — тот же #addBtn, aria-label и иконка (TASK_067: плавающая .fab-add Главной)');
   assertEqual((html.match(/id="addBtn"/g) || []).length, 1, 'id="addBtn" один');
   assertTrue(/\$\('#addBtn'\)\.onclick=\(\)=>\{if\(!\$\('#overlay'\)\.classList\.contains\('show'\)\)openSheet\(null\);\};/.test(html),
     'действие «＋» — прежнее openSheet(null) (TASK_063: без повторного вызова при открытой форме)');
@@ -125,7 +125,7 @@ const dark = block(/\[data-theme="dark"\]\{/, '*{box-sizing', 'тёмные то
   assertTrue(/@media \(max-width:340px\)\{\.nav\{--nav-inset:12px\}\.nav button\{font-size:9\.5px;padding:0 1px\}\}/.test(css), '≤340px: подпись 9.5px, отступы 12px');
   assertTrue(/\.nav\.dragging button\[data-s\]\{transform:none\}/.test(css), 'во время drag :active-scale кнопок отключён');
   assertTrue(/\.scroll-area\{[^}]*padding-bottom:calc\(var\(--navh\) \+ env\(safe-area-inset-bottom\) \+ 26px\)/.test(css), 'нижний отступ scroll-контента не изменён');
-  assertTrue(/--navh:64px/.test(light), 'высота капсулы --navh 64px (TASK_057, LexCar b2e5423)');
+  assertTrue(/--navh:58px/.test(light), 'высота нижней панели --navh 58px без safe-area (TASK_067; было 64px — капсула TASK_057)');
 }
 
 // ---------- §4. Pill, «живое стекло», reduced motion, кнопка «＋» ----------

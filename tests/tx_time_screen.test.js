@@ -79,7 +79,7 @@ function assertEqual(actual, expected, msg) {
 // ============ §6 — отображение времени в строках ============
 {
   assertTrue(/function txTimeHtml\(t\)\{[\s\S]*?<span class="tx-time">\$\{s\}<\/span> · /.test(html), 'index.html: txTimeHtml — «19:30 · » либо пусто');
-  assertTrue(/const extra=txTimeHtml\(t\)\+\[t\.payee\|\|null/.test(html), 'index.html: homeTxRow — время первым в подзаголовке');
+  assertTrue(/const subLine=\[tm\?`<span class="tx-time">\$\{tm\}<\/span>`:null,details\|\|null\]/.test(html), 'index.html: homeTxRow — время первым в подзаголовке (TASK_067)');
   assertTrue(/<div class="home-sub">\$\{txTimeHtml\(t\)\}\$\{from\?esc\(from\.name\)/.test(html), 'index.html: homeTxRow (перевод) — время первым');
   assertTrue(/<div class="t2">\$\{txTimeHtml\(t\)\}\$\{\(acc\?acc\.emoji/.test(html), 'index.html: txRow — время первым в .t2');
   assertTrue(/<div class="t2">\$\{txTimeHtml\(t\)\}\$\{from\?esc\(from\.name\)/.test(html), 'index.html: txRow (перевод) — время первым в .t2');

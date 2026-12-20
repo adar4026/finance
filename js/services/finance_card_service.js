@@ -67,4 +67,35 @@ AF.Services.FinanceCard = {
       incomeLabelPct, expenseLabelPct: 100 - incomeLabelPct,
     };
   },
+
+  // TASK_067: распределение доходов периода для NetIncomeCard — «потрачено / осталось».
+  // Производная от уже посчитанного totals(), вторая агрегация не создаётся; сами доходы,
+  // расходы и поток не пересчитываются.
+  //  - hasIncome=false при доходах ≤ 0: процентов нет вовсе (деление на ноль / «∞%» исключены),
+  //    UI показывает только сумму расходов.
+  //  - spentPct/leftPct — ширины сегментов полосы (0..100, в сумме ровно 100 при hasIncome);
+  //    при перерасходе полоса целиком красная.
+  //  - spentLabelPct — целый процент потраченного от доходов, может быть > 100 (перерасход
+  //    показывается честно: «125%»); leftLabelPct = 100 − spentLabelPct, не ниже 0 — без
+  //    независимого округления (нет 99% + 2%).
+  //  - left — остаток (≥ 0), over — перерасход (≥ 0); ровно одно из них может быть > 0.
+  distribution(totals) {
+    const income = totals && totals.income > 0 ? totals.income : 0;
+    const expense = totals && totals.expense > 0 ? totals.expense : 0;
+    if (income <= 0) {
+      return { hasIncome: false, spentPct: 0, leftPct: 0, spentLabelPct: null, leftLabelPct: null,
+        spent: expense, left: 0, over: expense };
+    }
+    const share = (expense / income) * 100;
+    const spentPct = Math.min(100, share);
+    const spentLabelPct = Math.round(share);
+    return {
+      hasIncome: true,
+      spentPct, leftPct: 100 - spentPct,
+      spentLabelPct, leftLabelPct: Math.max(0, 100 - spentLabelPct),
+      spent: expense,
+      left: Math.max(0, income - expense),
+      over: Math.max(0, expense - income),
+    };
+  },
 };

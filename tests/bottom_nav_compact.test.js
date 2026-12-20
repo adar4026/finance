@@ -380,58 +380,26 @@ const navRule = (css.match(/\.nav\{position:fixed;[\s\S]*?touch-action:pan-y\}/)
     'navDrag берёт фактическую высоту подложки (вертикальный padding зависит от прогресса)');
 }
 
-// ---------- §4. Кнопка «＋» у заголовка «Записи» (TASK_063) ----------
+// ---------- §4. Кнопка «＋» (TASK_063 → TASK_067: плавающая .fab-add Главной) ----------
+// Оформление кнопки проверяет tests/home_modern_minimalism.test.js; здесь — что «＋» одна,
+// вне навигации, с прежним обработчиком.
 {
-  const home = html.slice(html.indexOf('<div class="screen immersive active" id="scrRecords">') >= 0
-    ? html.indexOf('id="scrRecords"') : html.indexOf('id="scrRecords"'), html.indexOf('<!-- Screen: Analytics'));
-  assertTrue(home.length > 0, 'блок #scrRecords найден');
-  assertTrue(/<div class="home-list-head list-head-add"><span>Записи<\/span><button class="list-add" id="addBtn" type="button" aria-label="Добавить операцию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"\/><\/svg><\/button><\/div>\s*<div id="recentList"><\/div>/.test(home),
-    '«＋» справа от заголовка «Записи» на Главной (одна строка, перед #recentList), доступное имя «Добавить операцию»');
   assertEqual((html.match(/id="addBtn"/g) || []).length, 1, 'кнопка «＋» одна (id="addBtn")');
-  assertTrue(!/nav-add/.test(html), 'старой floating-кнопки у капсулы (.nav-add) нет — ни в разметке, ни в CSS, ни в токенах');
-  const navHtml = html.slice(html.indexOf('<div class="nav" role="navigation"'), html.indexOf('<!-- Add / edit page'));
-  assertTrue(!/addBtn|list-add/.test(navHtml), '«＋» не в капсуле и не рядом с ней');
-  assertTrue(!/class="list-add"[^>]*>/.test(html.slice(html.indexOf('id="scrJournal"'))), 'в «Все записи» и других разделах «＋» не дублируется');
+  assertTrue(!/nav-add|list-add/.test(html), 'старых кнопок .nav-add (у капсулы) и .list-add (у заголовка) нет');
+  const navHtml = html.slice(html.indexOf('<div class="nav" role="navigation"'), html.indexOf('<!-- TASK_067: AddTransactionButton'));
+  assertTrue(navHtml.length > 0 && !/addBtn/.test(navHtml), '«＋» не внутри навигации');
+  assertTrue(/<button class="fab-add" id="addBtn" type="button" aria-label="Добавить операцию">/.test(html), '«＋» — .fab-add с доступным именем');
   // обработчик — прежний openSheet(null), один, без повторного вызова при уже открытой форме
   const handlers = script.match(/\$\('#addBtn'\)\.(onclick|addEventListener)/g) || [];
   assertEqual(handlers.length, 1, 'один обработчик #addBtn');
   assertTrue(/\$\('#addBtn'\)\.onclick=\(\)=>\{if\(!\$\('#overlay'\)\.classList\.contains\('show'\)\)openSheet\(null\);\};/.test(script),
     'нажатие открывает существующую форму openSheet(null); при открытой форме — no-op (без второго pushState)');
   assertEqual((script.replace(/<!--[\s\S]*?-->/g, '').match(/openSheet\(null\)/g) || []).length, 1, 'новых путей добавления операции нет');
-  // CSS: строка заголовка, круглая кнопка 44px, сдержанный синий, независима от навигации
-  const head = (css.match(/\.home-list-head\.list-head-add\{([^}]*)\}/) || [])[1] || '';
-  assertTrue(/display:flex;align-items:center;justify-content:space-between/.test(head), 'заголовок и «＋» на одной линии, по центру по вертикали, кнопка справа');
-  assertTrue(/\.list-head-add>span\{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\}/.test(css),
-    'на узком экране сжимается заголовок (многоточие), а не кнопка — без перекрытия и переполнения');
-  const btn = (css.match(/\.list-add\{(flex:none[^}]*)\}/) || [])[1] || '';
-  assertTrue(!!btn, '.list-add — основное правило найдено');
-  assertTrue(/flex:none;width:44px;height:44px;border-radius:50%/.test(btn), 'круглая кнопка 44×44 (область нажатия), не сжимается');
-  assertTrue(!/position:(fixed|absolute|sticky)/.test(btn), '«＋» в потоке заголовка, не закреплена у навигации');
-  assertTrue(!/--nav(h|-bottom|-compact)/.test(btn), '«＋» не зависит от высоты/ширины навигации');
-  assertTrue(/background:var\(--list-add-bg\);border:1px solid var\(--list-add-border\);box-shadow:var\(--list-add-shadow\)/.test(btn), 'цвет/граница/тень — токены');
-  assertTrue(/color:#fff/.test(btn) && /touch-action:manipulation/.test(btn), 'белый плюс; без задержки double-tap zoom');
-  // стекло по референсу Revolut: полупрозрачная голубая поверхность + размытие фона, без плотной заливки
-  assertTrue(/-webkit-backdrop-filter:blur\(var\(--list-add-blur\)\) saturate\(160%\);\s*backdrop-filter:blur\(var\(--list-add-blur\)\) saturate\(160%\)/.test(btn),
-    'стекло: backdrop-filter (оба префикса)');
-  assertTrue(!/linear-gradient|radial-gradient/.test(btn) && !/linear-gradient/.test((css.match(/--list-add-bg:[^;]*;/g) || []).join('')),
-    'без внутреннего градиента — ровная полупрозрачная поверхность');
-  const lightBg = (css.match(/--list-add-bg:rgba\((\d+),(\d+),(\d+),(\.\d+)\)/) || []);
-  assertTrue(lightBg.length === 5 && +lightBg[4] < 1 && +lightBg[3] > +lightBg[1], 'светлая тема: полупрозрачная голубая поверхность (alpha < 1, синий канал доминирует)');
-  assertTrue(+lightBg[4] >= 0.7, 'светлая тема: плотность ≥ .7 — белый плюс ≥ 3:1 на светлом фоне Главной (замер: 3.14:1)');
-  const darkBg = (css.match(/--list-add-bg:rgba\((\d+),(\d+),(\d+),(\.\d+)\)/g) || [])[1] || '';
-  assertTrue(/rgba\(110,160,255,\.28\)/.test(darkBg), 'тёмная тема: светлое прозрачное стекло (без неона)');
-  assertTrue(!/0 0 \d+px rgba\([^)]*\)(?!.*inset)/.test((css.match(/--list-add-shadow:[^;]*;/g) || []).join('')),
-    'без свечения: только мягкая тень снизу и внутренний блик');
-  assertTrue(/\.list-add:active\{transform:scale\(\.96\)\}/.test(css), 'нажатие — scale(.96)');
-  assertTrue(/@media \(hover:hover\) and \(pointer:fine\)\{\.list-add:hover\{background:var\(--list-add-bg-hover\)\}\}/.test(css),
-    'hover — только на устройствах с указателем, лёгкое уплотнение стекла');
-  assertTrue(/@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{\s*\.list-add\{background:var\(--list-add-bg-solid\)\}\s*\}/.test(css),
-    'fallback без backdrop-filter — плотная поверхность --list-add-bg-solid');
-  assertTrue(/\.list-add:focus-visible\{outline:2px solid var\(--nav-active\)/.test(css), 'focus для клавиатуры');
-  assertTrue(/@media \(prefers-reduced-motion: reduce\)\{\.list-add\{transition:none\}\.list-add:active\{transform:none\}\}/.test(css),
-    'prefers-reduced-motion — без анимации и масштаба нажатия');
-  ['--list-add-bg', '--list-add-bg-hover', '--list-add-bg-solid', '--list-add-border', '--list-add-shadow', '--list-add-blur'].forEach(t =>
-    assertEqual((css.match(new RegExp(`${t}:`, 'g')) || []).length, 2, `${t} задан для светлой и тёмной темы`));
+}
+
+// ---------- §5. TASK_067: визуальное сжатие отключено — панель белая и неподвижная ----------
+{
+  assertTrue(/\.nav\{--nav-p:0 !important;/.test(css), '--nav-p:0 !important сильнее inline-значения navCompact');
 }
 
 console.log(`${passed} passed, ${failed} failed`);
