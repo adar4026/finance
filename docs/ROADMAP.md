@@ -971,30 +971,30 @@
     `.nav [742, 806, 64]`), градиент, тёмные волны, `theme-color`, `manifest.json` не тронуты.
     Тесты `3750 passed, 0 failed`. Требует проверки на физическом iPhone. См.
     [`docs/tasks/TASK_066_ROOT_CANVAS_STATUS_BAR_COLOR.md`](tasks/TASK_066_ROOT_CANVAS_STATUS_BAR_COLOR.md).
-63. **TASK_067_HOME_MODERN_MINIMALISM_REDESIGN** — `IN PROGRESS`, релиз **v2.6.0** /
+63. **TASK_067_HOME_MODERN_MINIMALISM_REDESIGN** — `DONE`, релиз **v2.6.0** /
     `finance-v201` опубликован 2026-12-20 (`a0f162c`, `c715788`). Редизайн Главной: фон `#F7F9FC`
     без голубой сцены (только на Главной), NetIncomeCard (результат = доходы − расходы
     крупно, плитки доходов/расходов, полоса «потрачено / осталось» через новую чистую
     `FinanceCard.distribution()`), синий активный режим периода, группы дней с индикаторами
     доходов/расходов, новая строка операции (общая с «Записями»), круглая синяя «＋»,
     белая нижняя панель на всех экранах. Данные и расчёты не менялись. Тесты
-    `3801 passed, 0 failed`; проверено в браузере на 375 / 390 / 430 px. Требует проверки
-    на iPhone. См.
+    `3801 passed, 0 failed`; проверено в браузере на 375 / 390 / 430 px и пользователем на
+    iPhone (2026-12-20, итоговая v2.6.3). См.
     [`docs/tasks/TASK_067_HOME_MODERN_MINIMALISM_REDESIGN.md`](tasks/TASK_067_HOME_MODERN_MINIMALISM_REDESIGN.md).
-64. **TASK_067A_HOME_UI_POLISH** — `IN PROGRESS`, релиз **v2.6.1** / `finance-v202`.
+64. **TASK_067A_HOME_UI_POLISH** — `DONE`, релиз **v2.6.1** / `finance-v202`.
     Доводка Главной без нового редизайна: перерасход в полосе распределения (100% доходов +
     отдельный сегмент превышения, «155,6%», сумма перерасхода), состояния без доходов и без
     операций, компактная карточка, «+» перенесена в прилипающий заголовок «Записи» (не
     перекрывает операции), автоподбор кегля крупных сумм. Тесты `3828 passed, 0 failed`.
-    Опубликовано (`f714695`, `6450f2f`), production проверен. Требует проверки на iPhone. См.
+    Опубликовано (`f714695`, `6450f2f`), production проверен, проверено на iPhone. См.
     [`docs/tasks/TASK_067A_HOME_UI_POLISH.md`](tasks/TASK_067A_HOME_UI_POLISH.md).
-65. **TASK_067B_INCOME_DISTRIBUTION_THREE_COLUMNS** — `IN PROGRESS`, релиз **v2.6.2** /
+65. **TASK_067B_INCOME_DISTRIBUTION_THREE_COLUMNS** — `DONE`, релиз **v2.6.2** /
     `finance-v203`, опубликован (`6f9f1aa`, `74cd8e8`), production проверен. Блок «Распределение доходов»: три
     показателя в одну линию — Доходы · Расходы · Перерасход/Остаток, цвета `#19B86B /
     #EF5054 / #AD292D`, полоса перерасхода 64,3% + 35,7%. Тесты `3840 passed, 0 failed`. См.
     [`docs/tasks/TASK_067B_INCOME_DISTRIBUTION_THREE_COLUMNS.md`](tasks/TASK_067B_INCOME_DISTRIBUTION_THREE_COLUMNS.md).
-66. **TASK_067C_HOME_SUMMARY_STRUCTURE** — `IN PROGRESS`, релиз **v2.6.3** / `finance-v204`
-    (опубликован: `5332923`, `6ad05a9`; production проверен). По образцу пользователя карточка Главной начинается сразу
+66. **TASK_067C_HOME_SUMMARY_STRUCTURE** — `DONE`, релиз **v2.6.3** / `finance-v204`
+    (опубликован: `5332923`, `6ad05a9`; production проверен; проверено на iPhone 2026-12-20). По образцу пользователя карточка Главной начинается сразу
     с плиток Доходы/Расходы, ниже «Распределение доходов»; заголовок «Финансовый
     результат», крупный итог и формула убраны. Тесты `3836 passed, 0 failed`. См.
     [`docs/tasks/TASK_067C_HOME_SUMMARY_STRUCTURE.md`](tasks/TASK_067C_HOME_SUMMARY_STRUCTURE.md).
